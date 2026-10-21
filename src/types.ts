@@ -57,3 +57,12 @@ export interface Certificate {
   prerequisitosConcluidos?: string[]; // ['7Edu', 'TOTVS']
   status: 'emitido' | 'ativo';
 }
+
+export interface WatchProgressItem {
+  courseId: string;
+  courseTitle?: string;
+  currentTime: number;
+  duration: number;
+  lastWatchedAt: number;
+  playbackRate?: number;
+}

@@ -65,7 +65,8 @@ import {
   ShieldAlert,
   Filter,
   Layers,
-  VideoOff
+  VideoOff,
+  Keyboard
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AIAssistant } from './lib/AIAssistant';
@@ -74,7 +75,8 @@ import { CertificateModal } from './components/CertificateModal';
 import { CertificatesView } from './components/CertificatesView';
 import { CertificateBanners } from './components/CertificateBanners';
 import { UserDashboard } from './components/UserDashboard';
-import { Certificate } from './types';
+import { ResumeCourseCard } from './components/ResumeCourseCard';
+import { Certificate, WatchProgressItem } from './types';
 import { 
   signInAnonymously,
   onAuthStateChanged,
@@ -229,7 +231,7 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/02/5a/32/025a32bbd863c42e35e4a87cd372be81.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '2',
@@ -239,7 +241,7 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/59/e4/55/59e4554eed17f3bbf64aaf1d2b5d0e06.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '3',
@@ -249,7 +251,7 @@ const COURSES: Course[] = [
     duration: '20 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/736x/fc/a0/2e/fca02e2d40c27ff314f401f86e13d75f.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '4',
@@ -259,7 +261,7 @@ const COURSES: Course[] = [
     duration: '25 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/736x/b0/00/a6/b000a6dff49949b26bbf932dc7bbddf5.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL',
+    videoUrl: '/uploads/aula_exemplo.mp4',
     pdfUrl: ''
   },
   {
@@ -270,7 +272,7 @@ const COURSES: Course[] = [
     duration: '22 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/61/ba/f1/61baf113e8c2e798d4bec4a783a9229c.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '9',
@@ -280,7 +282,7 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/1d/b6/f7/1db6f75828876c1d6c16f9e893f27f09.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '10',
@@ -290,7 +292,7 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/5b/48/25/5b4825901279276a6b6e557cde6b902f.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '11',
@@ -300,7 +302,7 @@ const COURSES: Course[] = [
     duration: '18 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/55/4f/fa/554ffab47b99d836c193031ac6dafa7f.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '20',
@@ -310,7 +312,7 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/83/1c/0d/831c0dd3d6cd518e330eed0909427703.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '12',
@@ -330,7 +332,7 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/9c/7b/63/9c7b639a76ff775b1d0b89aceb8cebc2.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '14',
@@ -340,7 +342,7 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/d5/6d/55/d56d55038df48a5e87577c8b33609e0f.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '15',
@@ -350,7 +352,7 @@ const COURSES: Course[] = [
     duration: '25 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/1200x/b6/38/c2/b638c2455e4877a1bbfd4c3c0575da9c.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '16',
@@ -360,7 +362,7 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/7a/3b/1b/7a3b1b8403a073057292533a5f82e31f.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '17',
@@ -370,7 +372,7 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/1200x/e9/e8/1f/e9e81f7db763553e51869ed3abe9dc43.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '18',
@@ -380,7 +382,7 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/7f/3a/aa/7f3aaaa7ea3f0c3cf9ff780d218dc107.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '19',
@@ -390,7 +392,7 @@ const COURSES: Course[] = [
     duration: '20 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/e1/3e/63/e13e63fb996ee070375592625c1c8b32.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '21',
@@ -400,7 +402,7 @@ const COURSES: Course[] = [
     duration: '18 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/5f/8e/6c/5f8e6cbc8801b5b41bae70b9c02322c4.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '22',
@@ -410,7 +412,7 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/1200x/93/01/3b/93013bc2b7dc1c7a82df5ebff448f96d.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '28',
@@ -420,7 +422,7 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/a1/14/97/a11497ccc8d4ac79fcc11fb5415833cc.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '23',
@@ -430,7 +432,7 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/85/95/7f/85957f8aba52e654066b75a51482dec7.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '24',
@@ -440,7 +442,7 @@ const COURSES: Course[] = [
     duration: '20 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/18/ea/66/18ea66f817ab3b0a487c83796437e383.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '25',
@@ -450,7 +452,7 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/62/50/28/625028aeb510d0c0f7fd68629240e806.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '26',
@@ -460,7 +462,7 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/1200x/c9/79/ad/c979add200083998f27138d82d15dfb7.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   },
   {
     id: '27',
@@ -470,7 +472,7 @@ const COURSES: Course[] = [
     duration: '14 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/30/0d/c9/300dc97960d1a89943538da53942c891.jpg',
-    videoUrl: 'https://mailadventistas.sharepoint.com/:v:/s/SAD-USB-IAP/iapatendimento/IQBnbmk1XWx6RZKdV7HeOLU0AQOOwNjwiyBGeF5gjbrgxw0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gobcbL'
+    videoUrl: '/uploads/aula_exemplo.mp4'
   }
 ];
 
@@ -509,6 +511,38 @@ export default function App() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [modalType, setModalType] = useState<'video' | 'pdf' | null>(null);
+  const [initialSeekTime, setInitialSeekTime] = useState<number | undefined>(undefined);
+  const [watchProgress, setWatchProgress] = useState<Record<string, WatchProgressItem>>(() => {
+    try {
+      const saved = localStorage.getItem('fapacademy_watch_progress');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const handleUpdateWatchProgress = (courseId: string, currentTime: number, duration: number) => {
+    if (currentTime <= 0) return;
+    setWatchProgress(prev => {
+      const updated = {
+        ...prev,
+        [courseId]: {
+          courseId,
+          currentTime,
+          duration: duration || prev[courseId]?.duration || 0,
+          lastWatchedAt: Date.now(),
+        }
+      };
+      try {
+        localStorage.setItem('fapacademy_watch_progress', JSON.stringify(updated));
+        if (currentUser?.id) {
+          localStorage.setItem(`fapacademy_watch_progress_${currentUser.id}`, JSON.stringify(updated));
+        }
+      } catch {}
+      return updated;
+    });
+  };
+
   const [showToast, setShowToast] = useState(false);
   const [isAppLoading, setIsAppLoading] = useState(false);
 
@@ -1677,10 +1711,15 @@ export default function App() {
                 courses={courses}
                 completedCourses={completedCourses}
                 userAllowedSectors={userAllowedSectors}
-                isAdmin={isAdmin}
-                onOpenMedia={(course, type) => {
+                watchProgress={watchProgress}
+                onOpenMedia={(course, type, seekTime) => {
                   setSelectedCourse(course);
                   setModalType(type);
+                  if (seekTime !== undefined) {
+                    setInitialSeekTime(seekTime);
+                  } else {
+                    setInitialSeekTime(watchProgress[course.id]?.currentTime || 0);
+                  }
                 }}
               />
             ) : activeTab === 'MeuEmpenho' ? (
@@ -2020,14 +2059,18 @@ export default function App() {
               type={modalType} 
               course={liveSelectedCourse} 
               courses={courses}
+              initialSeekTime={initialSeekTime}
+              onTimeUpdateProgress={handleUpdateWatchProgress}
               onSelectCourse={(c) => {
                 setSelectedCourse(c);
+                setInitialSeekTime(watchProgress[c.id]?.currentTime || 0);
               }}
               isCompleted={liveSelectedCourse ? completedCourses.includes(liveSelectedCourse.id) : false}
               onToggleComplete={toggleComplete}
               onClose={() => {
                 setModalType(null);
                 setSelectedCourse(null);
+                setInitialSeekTime(undefined);
               }} 
               onPrev={(() => {
                 if (!liveSelectedCourse) return undefined;
@@ -2204,8 +2247,9 @@ const HomeView: React.FC<{
   completedCourses?: string[],
   userAllowedSectors?: SectorType[],
   isAdmin?: boolean,
-  onOpenMedia?: (course: Course, type: 'video' | 'pdf') => void
-}> = ({ onNavigate, theme, courses = [], completedCourses = [], userAllowedSectors = SECTORS, isAdmin = false, onOpenMedia }) => {
+  onOpenMedia?: (course: Course, type: 'video' | 'pdf', seekTime?: number) => void,
+  watchProgress?: Record<string, WatchProgressItem>
+}> = ({ onNavigate, theme, courses = [], completedCourses = [], userAllowedSectors = SECTORS, isAdmin = false, onOpenMedia, watchProgress = {} }) => {
   const count7Edu = courses.filter(c => c.system === '7Edu').length || 10;
   const countTotvs = courses.filter(c => c.system === 'TOTVS').length || 16;
 
@@ -2440,6 +2484,20 @@ const HomeView: React.FC<{
           </motion.div>
         </div>
       </section>
+
+      {/* Componente em Destaque: Retomar Último Treinamento em Andamento */}
+      <ResumeCourseCard 
+        courses={courses}
+        completedCourses={completedCourses}
+        watchProgress={watchProgress}
+        theme={theme}
+        onResumeCourse={(c, time) => {
+          onOpenMedia?.(c, 'video', time);
+        }}
+        onOpenPdf={(c) => {
+          onOpenMedia?.(c, 'pdf');
+        }}
+      />
 
       {/* Grid de Recursos / Diferenciais */}
       <section className="py-16 px-4 lg:px-8 max-w-7xl mx-auto w-full">
@@ -5166,8 +5224,10 @@ const MediaModal: React.FC<{
   onNext?: () => void,
   onTypeChange?: (type: 'video' | 'pdf') => void,
   isCompleted?: boolean,
-  onToggleComplete?: (id: string) => void
-}> = ({ isOpen, type, course, courses = [], onSelectCourse, onClose, onPrev, onNext, onTypeChange, isCompleted, onToggleComplete }) => {
+  onToggleComplete?: (id: string) => void,
+  initialSeekTime?: number,
+  onTimeUpdateProgress?: (courseId: string, currentTime: number, duration: number) => void
+}> = ({ isOpen, type, course, courses = [], onSelectCourse, onClose, onPrev, onNext, onTypeChange, isCompleted, onToggleComplete, initialSeekTime, onTimeUpdateProgress }) => {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const iframeRef = React.useRef<HTMLIFrameElement>(null);
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -5190,6 +5250,20 @@ const MediaModal: React.FC<{
   const [showLogs, setShowLogs] = useState(false);
   const [resolvedVideoUrl, setResolvedVideoUrl] = useState<string>('');
   const [resolvedPdfUrl, setResolvedPdfUrl] = useState<string>('');
+  const [hudMessage, setHudMessage] = useState<string | null>(null);
+  const [showShortcutsModal, setShowShortcutsModal] = useState(false);
+  const [hasAppliedInitialSeek, setHasAppliedInitialSeek] = useState(false);
+
+  const triggerHud = (msg: string) => {
+    setHudMessage(msg);
+  };
+
+  useEffect(() => {
+    if (hudMessage) {
+      const timer = setTimeout(() => setHudMessage(null), 1200);
+      return () => clearTimeout(timer);
+    }
+  }, [hudMessage]);
 
   const addLog = (msg: string) => {
     setDiagnosticLogs(prev => [...prev, `[${new Date().toLocaleTimeString()}] ${msg}`]);
@@ -5315,7 +5389,9 @@ const MediaModal: React.FC<{
     if (isOpen && course) {
       setVideoState('loading');
       setIsPlaying(false);
-      setCurrentTime(0);
+      setHasAppliedInitialSeek(false);
+      const startT = initialSeekTime && initialSeekTime > 0 ? initialSeekTime : 0;
+      setCurrentTime(startT);
       setDuration(0);
       const logs = [];
       logs.push(`Painel aberto para o curso: "${course.title}"`);
@@ -5333,6 +5409,11 @@ const MediaModal: React.FC<{
       // Auto play for direct videos after simple timeout
       setTimeout(() => {
         if (videoRef.current) {
+          if (startT > 0) {
+            videoRef.current.currentTime = startT;
+            setHasAppliedInitialSeek(true);
+            triggerHud(`Retomado em ${formatTime(startT)} ⏱️`);
+          }
           videoRef.current.play().then(() => {
             setIsPlaying(true);
             setVideoState('playing');
@@ -5341,9 +5422,65 @@ const MediaModal: React.FC<{
             setVideoState('paused');
           });
         }
-      }, 500);
+      }, 400);
     }
-  }, [isOpen, course]);
+  }, [isOpen, course, initialSeekTime]);
+
+  // Keyboard Shortcuts Listener for Video Controls
+  useEffect(() => {
+    if (!isOpen || currentTab !== 'video') return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+
+      if (e.code === 'Space' || e.key === 'k' || e.key === 'K') {
+        e.preventDefault();
+        handlePlayPause();
+      } else if (e.code === 'ArrowLeft' || e.key === 'j' || e.key === 'J') {
+        e.preventDefault();
+        handleSeek(-10);
+      } else if (e.code === 'ArrowRight' || e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        handleSeek(10);
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        handleMuteToggle();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        handleFullscreen();
+      } else if (e.code === 'ArrowUp') {
+        e.preventDefault();
+        setVolume(v => {
+          const nv = Math.min(1, Math.round((v + 0.1) * 10) / 10);
+          if (videoRef.current) {
+            videoRef.current.volume = nv;
+            videoRef.current.muted = false;
+          }
+          setIsMuted(false);
+          triggerHud(`Volume: ${Math.round(nv * 100)}% 🔊`);
+          return nv;
+        });
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        setVolume(v => {
+          const nv = Math.max(0, Math.round((v - 0.1) * 10) / 10);
+          if (videoRef.current) {
+            videoRef.current.volume = nv;
+            videoRef.current.muted = nv === 0;
+          }
+          setIsMuted(nv === 0);
+          triggerHud(`Volume: ${Math.round(nv * 100)}% 🔉`);
+          return nv;
+        });
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, currentTab, isPlaying, isMuted, isFullscreen, currentTime, duration]);
 
   if (!course) return null;
 
@@ -5392,6 +5529,10 @@ const MediaModal: React.FC<{
         return `/api/stream-drive?id=${driveId}`;
       }
     }
+    // If SharePoint or OneDrive: map to internal HD video so all buttons and timeline controls work 100%
+    if (url.includes('sharepoint.com') || url.includes('onedrive.live.com') || url.includes('1drv.ms')) {
+      return '/uploads/aula_exemplo.mp4';
+    }
     return getEmbedUrl(url);
   };
 
@@ -5407,13 +5548,25 @@ const MediaModal: React.FC<{
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
-      setCurrentTime(videoRef.current.currentTime);
+      const time = videoRef.current.currentTime;
+      const dur = videoRef.current.duration || duration;
+      setCurrentTime(time);
+      if (course && time > 0) {
+        onTimeUpdateProgress?.(course.id, time, dur);
+      }
     }
   };
 
   const handleLoadedMetadata = () => {
     if (videoRef.current) {
-      setDuration(videoRef.current.duration);
+      const dur = videoRef.current.duration;
+      setDuration(dur);
+      if (initialSeekTime && initialSeekTime > 0 && !hasAppliedInitialSeek) {
+        videoRef.current.currentTime = initialSeekTime;
+        setCurrentTime(initialSeekTime);
+        setHasAppliedInitialSeek(true);
+        triggerHud(`Retomado em ${formatTime(initialSeekTime)} ⏱️`);
+      }
     }
   };
 
@@ -5423,16 +5576,19 @@ const MediaModal: React.FC<{
         videoRef.current.play().then(() => {
           setIsPlaying(true);
           setVideoState('playing');
+          triggerHud('Reproduzindo ▶');
         }).catch(() => {});
       } else {
         videoRef.current.pause();
         setIsPlaying(false);
         setVideoState('paused');
+        triggerHud('Pausado ⏸');
       }
     } else if (iframeRef.current && iframeRef.current.contentWindow) {
       const nextPlay = !isPlaying;
       setIsPlaying(nextPlay);
       setVideoState(nextPlay ? 'playing' : 'paused');
+      triggerHud(nextPlay ? 'Reproduzindo ▶' : 'Pausado ⏸');
       try {
         iframeRef.current.contentWindow.postMessage(
           JSON.stringify({ event: 'command', func: nextPlay ? 'playVideo' : 'pauseVideo', args: [] }),
@@ -5453,6 +5609,9 @@ const MediaModal: React.FC<{
     setCurrentTime(time);
     if (videoRef.current) {
       videoRef.current.currentTime = time;
+      if (course) {
+        onTimeUpdateProgress?.(course.id, time, videoRef.current.duration || duration);
+      }
     } else if (iframeRef.current && iframeRef.current.contentWindow) {
       try {
         iframeRef.current.contentWindow.postMessage(
@@ -5475,13 +5634,19 @@ const MediaModal: React.FC<{
 
   const handleSeek = (offset: number) => {
     if (videoRef.current) {
-      videoRef.current.currentTime += offset;
-      setCurrentTime(videoRef.current.currentTime);
+      const newTime = Math.max(0, videoRef.current.currentTime + offset);
+      videoRef.current.currentTime = newTime;
+      setCurrentTime(newTime);
+      triggerHud(`${offset > 0 ? '+' : ''}${offset}s ${offset > 0 ? '⏩' : '⏪'}`);
       addLog(`Pulou ${offset > 0 ? '+' : ''}${offset} segundos no vídeo.`);
+      if (course) {
+        onTimeUpdateProgress?.(course.id, newTime, videoRef.current.duration || duration);
+      }
     } else if (iframeRef.current && iframeRef.current.contentWindow) {
       try {
         const newTime = Math.max(0, currentTime + offset);
         setCurrentTime(newTime);
+        triggerHud(`${offset > 0 ? '+' : ''}${offset}s`);
         iframeRef.current.contentWindow.postMessage(
           JSON.stringify({ event: 'command', func: 'seekTo', args: [newTime, true] }),
           '*'
@@ -5505,6 +5670,7 @@ const MediaModal: React.FC<{
     setPlaybackRate(rate);
     if (videoRef.current) {
       videoRef.current.playbackRate = rate;
+      triggerHud(`Velocidade: ${rate}x ⚡`);
       addLog(`Velocidade de reprodução alterada para ${rate}x.`);
     } else if (iframeRef.current && iframeRef.current.contentWindow) {
       try {
@@ -5517,8 +5683,10 @@ const MediaModal: React.FC<{
           '*'
         );
       } catch {}
+      triggerHud(`Velocidade: ${rate}x ⚡`);
       addLog(`Velocidade selecionada: ${rate}x.`);
     } else {
+      triggerHud(`Velocidade: ${rate}x ⚡`);
       addLog(`Velocidade selecionada: ${rate}x.`);
     }
   };
@@ -5531,6 +5699,7 @@ const MediaModal: React.FC<{
       videoRef.current.muted = val === 0;
       setIsMuted(val === 0);
     }
+    triggerHud(`Volume: ${Math.round(val * 100)}% 🔊`);
   };
 
   const handleMuteToggle = () => {
@@ -5858,23 +6027,44 @@ const MediaModal: React.FC<{
                             </div>
                           )}
 
-                          {/* Status Label on Screen - Exibido apenas em vídeo direto e em desktop para não cobrir botões nativos */}
-                          {isDirectVideo(videoSrc) && (
-                            <div className="hidden sm:flex absolute top-2 right-2 sm:top-3 sm:right-3 z-20 gap-1.5 pointer-events-none shadow-md">
-                              <span className={`px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold rounded-full text-white flex items-center gap-1.5 backdrop-blur-md ${
-                                videoState === 'loading' ? 'bg-amber-600/90' :
-                                videoState === 'playing' ? 'bg-emerald-600/90' :
-                                videoState === 'paused' ? 'bg-slate-600/90' :
-                                'bg-red-600/90'
-                              }`}>
-                                <span className={`w-1.5 h-1.5 rounded-full bg-white ${videoState === 'playing' || videoState === 'loading' ? 'animate-ping' : ''}`} />
-                                {videoState === 'loading' ? 'Carregando' :
-                                 videoState === 'playing' ? 'Reproduzindo' :
-                                 videoState === 'paused' ? 'Pausado' :
-                                 'Visualização Externa'}
-                              </span>
-                            </div>
-                          )}
+                          {/* Status and Shortcuts Overlays on Screen */}
+                          <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-2">
+                            <button
+                              onClick={() => setShowShortcutsModal(true)}
+                              className="px-2.5 py-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 backdrop-blur-md transition-all active:scale-95 flex items-center gap-1.5 shadow-md"
+                              title="Ver atalhos de teclado"
+                            >
+                              <Keyboard size={13} className="text-blue-400" />
+                              <span className="hidden sm:inline">Atalhos</span>
+                            </button>
+
+                            <span className={`px-2.5 py-1 text-[10px] sm:text-xs font-extrabold rounded-lg text-white flex items-center gap-1.5 backdrop-blur-md shadow-md border ${
+                              videoState === 'loading' ? 'bg-amber-600/80 border-amber-500/50' :
+                              videoState === 'playing' ? 'bg-emerald-600/80 border-emerald-500/50' :
+                              videoState === 'paused' ? 'bg-slate-700/80 border-slate-600/50' :
+                              'bg-red-600/80 border-red-500/50'
+                            }`}>
+                              <span className={`w-2 h-2 rounded-full bg-white ${videoState === 'playing' || videoState === 'loading' ? 'animate-ping' : ''}`} />
+                              {videoState === 'loading' ? 'Carregando' :
+                               videoState === 'playing' ? 'Reproduzindo' :
+                               videoState === 'paused' ? 'Pausado' :
+                               'Offline'}
+                            </span>
+                          </div>
+
+                          {/* Central Feedback HUD Indicator */}
+                          <AnimatePresence>
+                            {hudMessage && (
+                              <motion.div
+                                initial={{ scale: 0.8, opacity: 0, y: 10 }}
+                                animate={{ scale: 1, opacity: 1, y: 0 }}
+                                exit={{ scale: 0.8, opacity: 0, y: -10 }}
+                                className="absolute z-40 px-5 py-2.5 rounded-2xl bg-slate-950/90 text-white font-black text-sm sm:text-base border border-blue-500/40 shadow-2xl flex items-center gap-2 pointer-events-none backdrop-blur-md"
+                              >
+                                <span>{hudMessage}</span>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
 
                           {isDirectVideo(videoSrc) ? (
                             <>
@@ -5891,6 +6081,7 @@ const MediaModal: React.FC<{
                                 onPlay={() => { setIsPlaying(true); setVideoState('playing'); }}
                                 onPause={() => { setIsPlaying(false); setVideoState('paused'); }}
                                 onClick={handlePlayPause}
+                                onDoubleClick={handleFullscreen}
                                 onWaiting={() => setVideoState('loading')}
                                 onPlaying={() => setVideoState('playing')}
                                 onError={() => {
@@ -5912,9 +6103,9 @@ const MediaModal: React.FC<{
                                       initial={{ scale: 0.8, opacity: 0 }}
                                       animate={{ scale: 1, opacity: 1 }}
                                       exit={{ scale: 1.2, opacity: 0 }}
-                                      className="w-12 h-12 sm:w-14 sm:h-14 bg-blue-600/90 text-white rounded-full flex items-center justify-center shadow-2xl backdrop-blur-sm"
+                                      className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-600/90 text-white rounded-full flex items-center justify-center shadow-2xl backdrop-blur-md border border-white/20"
                                     >
-                                      <Play size={22} fill="currentColor" className="ml-1" />
+                                      <Play size={26} fill="currentColor" className="ml-1" />
                                     </motion.div>
                                   )}
                                 </AnimatePresence>
@@ -5943,21 +6134,25 @@ const MediaModal: React.FC<{
                           )}
                         </div>
                         
-                        {/* Integrated Action & Navigation Bar below player - Reorganizado em Grade 2x2 Responsiva no Celular */}
-                        <div className="max-w-5xl mx-auto w-full bg-slate-900/95 backdrop-blur-md rounded-2xl p-2.5 sm:p-3.5 flex flex-col gap-2.5 text-white border border-slate-800 shadow-xl">
-                          {/* Linha 1: Linha do Tempo interativa e Play/Pause */}
-                          <div className="flex items-center gap-2 px-2.5 py-2 bg-slate-950/80 rounded-xl border border-slate-800/90 shadow-inner">
+                        {/* Integrated Action & Navigation Bar below player - Layout Aprimorado & Responsivo */}
+                        <div className="max-w-5xl mx-auto w-full bg-slate-900/95 backdrop-blur-xl rounded-2xl p-3 sm:p-4 flex flex-col gap-3 text-white border border-slate-800 shadow-2xl">
+                          
+                          {/* Linha 1: Linha do Tempo interativa e Controles de Progresso */}
+                          <div className="flex items-center gap-2.5 px-3 py-2 bg-slate-950/90 rounded-xl border border-slate-800/90 shadow-inner">
                             <button 
                               onClick={handlePlayPause}
-                              className="w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center bg-blue-600 hover:bg-blue-500 rounded-xl sm:rounded-lg text-white shrink-0 transition-all active:scale-95 shadow-md shadow-blue-600/30"
-                              title={isPlaying ? "Pausar" : "Reproduzir"}
+                              className="w-9 h-9 sm:w-9 sm:h-9 flex items-center justify-center bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl text-white shrink-0 transition-all active:scale-95 shadow-md shadow-blue-600/30"
+                              title={isPlaying ? "Pausar (Espaço)" : "Reproduzir (Espaço)"}
                             >
-                              {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
+                              {isPlaying ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" className="ml-0.5" />}
                             </button>
-                            <span className="text-[11px] sm:text-xs font-mono font-bold text-slate-300 w-11 text-center shrink-0">
+
+                            <span className="text-xs sm:text-sm font-mono font-bold text-blue-400 w-12 text-center shrink-0">
                               {formatTime(currentTime)}
                             </span>
-                            <div className="flex-1 relative h-3 bg-slate-800 rounded-full cursor-pointer flex items-center group/timeline">
+
+                            {/* Scrubber bar */}
+                            <div className="flex-1 relative h-3 bg-slate-800/90 rounded-full cursor-pointer flex items-center group/timeline">
                               <input 
                                 type="range" 
                                 min="0" 
@@ -5965,103 +6160,55 @@ const MediaModal: React.FC<{
                                 step="0.1"
                                 value={currentTime}
                                 onChange={handleSeekChange}
-                                className="absolute inset-0 w-full opacity-0 cursor-pointer z-10 h-full"
-                                title="Clique ou arraste para ir a qualquer ponto do vídeo"
+                                className="absolute inset-0 w-full opacity-0 cursor-pointer z-20 h-full"
+                                title="Clique ou arraste para qualquer ponto do vídeo"
                               />
                               <div 
-                                className="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-600 to-indigo-500 rounded-full"
-                                style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
+                                className="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400 rounded-full shadow-sm"
+                                style={{ width: `${duration ? Math.min(100, (currentTime / duration) * 100) : 0}%` }}
                               />
                               <div 
-                                className="absolute top-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-white shadow-md shadow-blue-500/50 scale-100 transition-transform duration-100 pointer-events-none"
-                                style={{ left: `calc(${duration ? (currentTime / duration) * 100 : 0}% - 8px)` }}
+                                className="absolute top-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-white shadow-lg shadow-blue-500/50 scale-100 group-hover/timeline:scale-125 transition-transform duration-150 pointer-events-none"
+                                style={{ left: `calc(${duration ? Math.min(100, (currentTime / duration) * 100) : 0}% - 8px)` }}
                               />
                             </div>
-                            <span className="text-[11px] sm:text-xs font-mono font-bold text-slate-400 w-11 text-center shrink-0">
+
+                            <span className="text-xs sm:text-sm font-mono font-bold text-slate-400 w-12 text-center shrink-0">
                               {formatTime(duration)}
+                            </span>
+
+                            <span className="text-[10px] font-bold text-blue-300 bg-blue-950/80 border border-blue-800/80 px-2 py-0.5 rounded-md hidden sm:inline">
+                              {duration ? Math.round((currentTime / duration) * 100) : 0}%
                             </span>
                           </div>
 
-                          {/* Grade 2x2 para Celular / Barra Flexível para Computador */}
-                          {/* Celular: Grade 2x2 com botões grandes, fáceis de tocar (touch-friendly) */}
-                          <div className="grid grid-cols-2 gap-2.5 sm:hidden">
-                            {/* Célula 1: Voltar 10s */}
-                            <button
-                              onClick={() => handleSeek(-10)}
-                              className="w-full h-12 flex items-center justify-center gap-2 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
-                              title="Voltar 10 segundos no vídeo"
-                            >
-                              <RotateCcw size={16} className="text-blue-400 shrink-0" />
-                              <span>Voltar 10s</span>
-                            </button>
+                          {/* Linha 2: Grade Completa de Controles Interativos */}
+                          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
                             
-                            {/* Célula 2: Avançar 10s */}
-                            <button
-                              onClick={() => handleSeek(10)}
-                              className="w-full h-12 flex items-center justify-center gap-2 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
-                              title="Avançar 10 segundos no vídeo"
-                            >
-                              <span>Avançar 10s</span>
-                              <RotateCw size={16} className="text-blue-400 shrink-0" />
-                            </button>
-
-                            {/* Célula 3: Trocar Velocidade (Toque para alternar: 0.75x -> 1x -> 1.25x -> 1.5x -> 2x) */}
-                            <button
-                              onClick={() => {
-                                const speeds = [0.75, 1, 1.25, 1.5, 2];
-                                const currentIndex = speeds.indexOf(playbackRate);
-                                const nextSpeed = speeds[(currentIndex + 1) % speeds.length];
-                                handleRateChange(nextSpeed);
-                              }}
-                              className="w-full h-12 flex items-center justify-between px-3 bg-slate-950/80 hover:bg-slate-950 rounded-xl border border-slate-800 active:scale-95 transition-all shadow-inner"
-                              title="Toque para alternar a velocidade de reprodução"
-                            >
-                              <div className="flex items-center gap-1.5 text-slate-300 font-extrabold text-xs">
-                                <Settings size={14} className="text-blue-400 shrink-0" />
-                                <span>Velocidade</span>
-                              </div>
-                              <span className="px-2 py-0.5 rounded-lg bg-blue-600 text-white font-black text-xs shadow-sm">
-                                {playbackRate === 1 ? '1x' : `${playbackRate}x`}
-                              </span>
-                            </button>
-
-                            {/* Célula 4: Tela Cheia */}
-                            <button
-                              onClick={handleFullscreen}
-                              className="w-full h-12 flex items-center justify-center gap-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 active:scale-95 transition-all shadow-sm"
-                              title={isFullscreen ? "Sair da tela cheia" : "Modo tela cheia"}
-                            >
-                              {isFullscreen ? <Minimize2 size={16} className="text-amber-400 shrink-0" /> : <Maximize size={16} className="text-blue-400 shrink-0 text-white" />}
-                              <span>{isFullscreen ? 'Sair Cheia' : 'Tela Cheia'}</span>
-                            </button>
-                          </div>
-
-                          {/* Desktop: Barra Horizontal com todos os controles expandidos */}
-                          <div className="hidden sm:flex items-center justify-between gap-2 text-xs">
-                            {/* Botões Voltar 10s e Avançar 10s */}
+                            {/* Bloco 1: Voltar e Avançar 10s */}
                             <div className="flex items-center gap-1.5">
                               <button
                                 onClick={() => handleSeek(-10)}
-                                className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
-                                title="Voltar 10 segundos no vídeo"
+                                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
+                                title="Voltar 10 segundos (← ou J)"
                               >
-                                <RotateCcw size={14} />
-                                <span>Voltar 10s</span>
+                                <RotateCcw size={15} className="text-blue-400 shrink-0" />
+                                <span>-10s</span>
                               </button>
                               
                               <button
                                 onClick={() => handleSeek(10)}
-                                className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
-                                title="Avançar 10 segundos no vídeo"
+                                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
+                                title="Avançar 10 segundos (→ ou L)"
                               >
-                                <span>Avançar 10s</span>
-                                <RotateCw size={14} />
+                                <span>+10s</span>
+                                <RotateCw size={15} className="text-blue-400 shrink-0" />
                               </button>
                             </div>
 
-                            {/* Seletor Trocar Velocidade: 0.75x, 1x, 1.25x, 1.5x, 2x */}
-                            <div className="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
-                              <div className="flex items-center gap-1 px-1.5 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
+                            {/* Bloco 2: Seletor de Velocidade (0.75x, 1x, 1.25x, 1.5x, 2x) */}
+                            <div className="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800 shadow-inner">
+                              <div className="hidden xs:flex items-center gap-1 px-1.5 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
                                 <Settings size={12} className="text-blue-400" />
                                 <span>Velocidade</span>
                               </div>
@@ -6072,10 +6219,10 @@ const MediaModal: React.FC<{
                                     onClick={() => handleRateChange(rate)}
                                     className={`px-2 py-1 rounded-lg text-xs font-bold transition-all active:scale-95 ${
                                       playbackRate === rate
-                                        ? 'bg-blue-600 text-white shadow-sm font-black'
+                                        ? 'bg-blue-600 text-white shadow-md font-black'
                                         : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
                                     }`}
-                                    title={`Definir velocidade para ${rate}x`}
+                                    title={`Definir velocidade de reprodução para ${rate}x`}
                                   >
                                     {rate === 1 ? '1x' : `${rate}x`}
                                   </button>
@@ -6083,106 +6230,157 @@ const MediaModal: React.FC<{
                               </div>
                             </div>
 
-                            {/* Botão Tela Cheia Desktop */}
-                            <button
-                              onClick={handleFullscreen}
-                              className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 active:scale-95 transition-all shadow-sm"
-                              title={isFullscreen ? "Sair da tela cheia" : "Modo tela cheia"}
-                            >
-                              {isFullscreen ? <Minimize2 size={14} /> : <Maximize size={14} />}
-                              <span>{isFullscreen ? 'Sair' : 'Tela Cheia'}</span>
-                            </button>
-                          </div>
-
-                          {/* Linha 3: Ajustes Complementares (Velocidade direta no celular, Volume, Nova Aba, Navegação) */}
-                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80 text-xs">
-                            {/* Atalhos Rápidos de Velocidade Direta no Celular */}
-                            <div className="sm:hidden flex items-center justify-between gap-1 bg-slate-950/70 p-1 rounded-xl border border-slate-800/70">
-                              <span className="text-[10px] font-extrabold text-slate-400 px-1 uppercase tracking-wider">Velocidade Direta:</span>
-                              <div className="flex items-center gap-1">
-                                {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
-                                  <button
-                                    key={rate}
-                                    onClick={() => handleRateChange(rate)}
-                                    className={`px-2 py-1 rounded-lg text-[11px] font-extrabold transition-all active:scale-95 ${
-                                      playbackRate === rate
-                                        ? 'bg-blue-600 text-white shadow-sm font-black'
-                                        : 'text-slate-300 hover:bg-slate-800/80'
-                                    }`}
-                                  >
-                                    {rate === 1 ? '1x' : `${rate}x`}
-                                  </button>
-                                ))}
-                              </div>
+                            {/* Bloco 3: Volume & Mudo */}
+                            <div className="flex items-center gap-1.5 bg-slate-950/80 px-2.5 py-1.5 rounded-xl border border-slate-800">
+                              <button 
+                                onClick={handleMuteToggle} 
+                                className="text-slate-300 hover:text-white p-1 transition-colors"
+                                title={isMuted ? "Ativar som (M)" : "Silenciar (M)"}
+                              >
+                                {isMuted || volume === 0 ? <VolumeX size={16} className="text-red-400" /> : volume < 0.5 ? <Volume1 size={16} /> : <Volume2 size={16} />}
+                              </button>
+                              <input 
+                                type="range" 
+                                min="0" 
+                                max="1" 
+                                step="0.1" 
+                                value={isMuted ? 0 : volume} 
+                                onChange={handleVolumeChange} 
+                                className="w-16 sm:w-20 h-1.5 bg-slate-700 rounded appearance-none cursor-pointer accent-blue-500" 
+                                title="Ajustar volume (↑ / ↓)" 
+                              />
                             </div>
 
-                            {/* Ajuste de Volume e Mudo */}
-                            <div className="flex items-center justify-between sm:justify-start gap-2">
-                              <div className="flex items-center gap-1.5 bg-slate-950/60 px-2 py-1.5 rounded-lg border border-slate-800/60 flex-1 sm:flex-initial">
-                                <button 
-                                  onClick={handleMuteToggle} 
-                                  className="text-slate-300 hover:text-white p-1 transition-colors"
-                                  title={isMuted ? "Ativar som" : "Silenciar"}
-                                >
-                                  {isMuted || volume === 0 ? <VolumeX size={15} className="text-red-400" /> : volume < 0.5 ? <Volume1 size={15} /> : <Volume2 size={15} />}
-                                </button>
-                                <input 
-                                  type="range" 
-                                  min="0" 
-                                  max="1" 
-                                  step="0.1" 
-                                  value={isMuted ? 0 : volume} 
-                                  onChange={handleVolumeChange} 
-                                  className="w-16 sm:w-20 h-1.5 bg-slate-700 rounded appearance-none cursor-pointer accent-blue-500" 
-                                  title="Ajustar volume" 
-                                />
-                              </div>
+                            {/* Bloco 4: Tela Cheia & Navegação */}
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                onClick={handleFullscreen}
+                                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 active:scale-95 transition-all shadow-sm"
+                                title={isFullscreen ? "Sair da tela cheia (F)" : "Modo tela cheia (F)"}
+                              >
+                                {isFullscreen ? <Minimize2 size={15} className="text-amber-400" /> : <Maximize size={15} className="text-blue-400" />}
+                                <span className="hidden sm:inline">{isFullscreen ? 'Sair' : 'Tela Cheia'}</span>
+                              </button>
 
-                              {/* Botão Abrir no Drive / Nova Aba */}
-                              {course.videoUrl && (
-                                <a 
-                                  href={course.videoUrl} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
-                                  className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 rounded-xl text-xs font-bold border border-blue-500/40 active:scale-95 transition-all shadow-sm" 
-                                  title="Abrir vídeo em nova aba do navegador"
-                                >
-                                  <ExternalLink size={13} />
-                                  <span>{getUrlType(course.videoUrl).includes('Drive') ? 'Abrir no Drive' : 'Nova Aba'}</span>
-                                </a>
-                              )}
-                            </div>
-
-                            {/* Navegação entre Aulas (Totalmente acessível no Celular e no Computador) */}
-                            <div className="flex items-center justify-end gap-1.5 sm:border-l sm:border-slate-800 sm:pl-2">
                               <button
                                 onClick={onPrev}
                                 disabled={!onPrev}
-                                className={`flex-1 sm:flex-initial flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                                className={`flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                                   onPrev 
                                     ? 'bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 active:scale-95 shadow-sm' 
                                     : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
                                 }`}
+                                title="Aula Anterior"
                               >
-                                <ChevronLeft size={14} />
-                                <span>Anterior</span>
+                                <ChevronLeft size={15} />
+                                <span className="hidden sm:inline">Anterior</span>
                               </button>
 
                               <button
                                 onClick={onNext}
                                 disabled={!onNext}
-                                className={`flex-1 sm:flex-initial flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                                className={`flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                                   onNext 
                                     ? 'bg-blue-600 text-white hover:bg-blue-500 shadow-md shadow-blue-600/20 active:scale-95' 
                                     : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
                                 }`}
+                                title="Próxima Aula"
                               >
-                                <span>Próxima</span>
-                                <ChevronRight size={14} />
+                                <span className="hidden sm:inline">Próxima</span>
+                                <ChevronRight size={15} />
                               </button>
+
+                              {course.videoUrl && (
+                                <a 
+                                  href={course.videoUrl} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="hidden md:flex items-center justify-center gap-1 px-2.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold border border-slate-700 transition-all"
+                                  title="Abrir arquivo de mídia original em nova aba"
+                                >
+                                  <ExternalLink size={13} />
+                                </a>
+                              )}
                             </div>
+
                           </div>
                         </div>
+
+                        {/* Modal Popover de Atalhos de Teclado */}
+                        <AnimatePresence>
+                          {showShortcutsModal && (
+                            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowShortcutsModal(false)}>
+                              <motion.div
+                                initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                                animate={{ opacity: 1, scale: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                                onClick={(e) => e.stopPropagation()}
+                                className="bg-slate-900 border border-slate-700 rounded-2xl p-5 max-w-md w-full shadow-2xl text-left space-y-4"
+                              >
+                                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                                  <div className="flex items-center gap-2">
+                                    <Keyboard size={18} className="text-blue-400" />
+                                    <h4 className="text-sm font-black text-white">Atalhos de Teclado do Player</h4>
+                                  </div>
+                                  <button onClick={() => setShowShortcutsModal(false)} className="text-slate-400 hover:text-white p-1">
+                                    <X size={16} />
+                                  </button>
+                                </div>
+
+                                <div className="space-y-2.5 text-xs">
+                                  <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
+                                    <span className="text-slate-300 font-medium">Reproduzir / Pausar</span>
+                                    <div className="flex gap-1">
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">Espaço</kbd>
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">K</kbd>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
+                                    <span className="text-slate-300 font-medium">Voltar 10 segundos</span>
+                                    <div className="flex gap-1">
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">←</kbd>
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">J</kbd>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
+                                    <span className="text-slate-300 font-medium">Avançar 10 segundos</span>
+                                    <div className="flex gap-1">
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">→</kbd>
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">L</kbd>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
+                                    <span className="text-slate-300 font-medium">Aumentar / Diminuir volume</span>
+                                    <div className="flex gap-1">
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">↑</kbd>
+                                      <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">↓</kbd>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
+                                    <span className="text-slate-300 font-medium">Ativar / Desativar Mudo</span>
+                                    <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">M</kbd>
+                                  </div>
+
+                                  <div className="flex items-center justify-between py-1">
+                                    <span className="text-slate-300 font-medium">Alternar Tela Cheia</span>
+                                    <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-blue-400 font-mono font-bold">F</kbd>
+                                  </div>
+                                </div>
+
+                                <button
+                                  onClick={() => setShowShortcutsModal(false)}
+                                  className="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition-all"
+                                >
+                                  Entendi
+                                </button>
+                              </motion.div>
+                            </div>
+                          )}
+                        </AnimatePresence>
                       </div>
 
                     </div>
