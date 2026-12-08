@@ -121,7 +121,6 @@ import {
 import { db, auth, storage, handleFirestoreError, OperationType } from './lib/firebase';
 import { saveLocalFile, getLocalFile } from './lib/indexedDB';
 import { supabase, isConfigured } from './lib/supabase';
-import { attachDriveMsePlayer, type DriveMseController } from './lib/driveMsePlayer';
 
 const downloadFile = async (url: string, filename: string) => {
   if (!url) return;
@@ -185,6 +184,13 @@ const getCourseSectors = (course: Partial<Course>): SectorType[] => {
 
 const hasCourseVideo = (course: Partial<Course>): boolean => {
   return Boolean(course.videoUrl && course.videoUrl.trim() !== '');
+};
+
+const isCourseAvailableInPortal = (course: Partial<Course>): boolean => {
+  if (course.status === 'inativa') return false;
+  const hasVideo = hasCourseVideo(course);
+  const hasPdf = Boolean(course.pdfUrl && course.pdfUrl.trim() !== '');
+  return hasVideo || hasPdf;
 };
 
 interface SidebarItemProps {
@@ -653,9 +659,14 @@ export default function App() {
   const [selectedCertModal, setSelectedCertModal] = useState<Certificate | null>(null);
   const [isCertModalOpen, setIsCertModalOpen] = useState(false);
 
-  // Cálculo de Conclusão dos Treinamentos
-  const courses7Edu = useMemo(() => courses.filter(c => c.system === '7Edu'), [courses]);
-  const coursesTotvs = useMemo(() => courses.filter(c => c.system === 'TOTVS'), [courses]);
+  // Apenas aulas ativas e disponíveis (com vídeo ou PDF) aparecem no portal
+  const publishedCourses = useMemo(() => {
+    return courses.filter(isCourseAvailableInPortal);
+  }, [courses]);
+
+  // Cálculo de Conclusão dos Treinamentos (considera apenas aulas disponíveis no portal)
+  const courses7Edu = useMemo(() => publishedCourses.filter(c => c.system === '7Edu'), [publishedCourses]);
+  const coursesTotvs = useMemo(() => publishedCourses.filter(c => c.system === 'TOTVS'), [publishedCourses]);
 
   const completed7EduCount = useMemo(() => {
     return courses7Edu.filter(c => completedCourses.includes(c.id)).length;
@@ -1375,12 +1386,7 @@ export default function App() {
   }, [isAdmin, currentUser]);
 
   const [selectedSectorFilter, setSelectedSectorFilter] = useState<SectorType | 'Todos'>('Todos');
-  const [statusFilter, setStatusFilter] = useState<'todos' | 'video' | 'elaboracao'>('todos');
-
-  // Todas as aulas cadastradas no sistema (ativas e inativas/em elaboração) ficam visíveis
-  const publishedCourses = useMemo(() => {
-    return courses;
-  }, [courses]);
+  const [statusFilter, setStatusFilter] = useState<'todos' | 'video'>('todos');
 
   // Cursos acessíveis pelo usuário logado conforme permissões de setor
   const userAccessibleCourses = useMemo(() => {
@@ -1414,8 +1420,6 @@ export default function App() {
         let matchesStatus = true;
         if (statusFilter === 'video') {
           matchesStatus = Boolean(course.videoUrl && course.videoUrl.trim() !== '');
-        } else if (statusFilter === 'elaboracao') {
-          matchesStatus = !course.videoUrl || course.videoUrl.trim() === '';
         }
 
         const queryLower = searchQuery.toLowerCase().trim();
@@ -1824,7 +1828,7 @@ export default function App() {
                   setSelectedSectorFilter('Todos');
                 }} 
                 theme={theme}
-                courses={courses}
+                courses={publishedCourses}
                 completedCourses={completedCourses}
                 userAllowedSectors={userAllowedSectors}
                 watchProgress={watchProgress}
@@ -2009,7 +2013,7 @@ export default function App() {
                       // Preserve existing video and pdf if registered by user
                       const videoUrl = (existing?.videoUrl && existing.videoUrl.trim() !== '')
                         ? existing.videoUrl
-                        : (course.videoUrl || '/uploads/aula_exemplo.mp4');
+                        : (course.videoUrl || '');
                       const pdfUrl = (existing?.pdfUrl && existing.pdfUrl.trim() !== '')
                         ? existing.pdfUrl
                         : (course.pdfUrl || '');
@@ -2097,7 +2101,7 @@ export default function App() {
 
                     {/* Filtros: Status & Setor */}
                     <div className="flex flex-col gap-2">
-                      {/* Filtro por Status: Todas / Com Vídeo / Em Elaboração */}
+                      {/* Filtro por Status: Todas / Vídeo Aulas */}
                       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap max-w-full -mx-4 px-4 sm:mx-0 sm:px-0">
                         <span className={`text-xs font-semibold mr-1 flex items-center gap-1 shrink-0 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
                           <Sparkles size={13} /> Conteúdo:
@@ -2125,18 +2129,6 @@ export default function App() {
                           }`}
                         >
                           <Play size={11} fill="currentColor" /> Vídeo Aulas ({userAccessibleCourses.filter(hasCourseVideo).length})
-                        </button>
-                        <button
-                          onClick={() => setStatusFilter('elaboracao')}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95 ${
-                            statusFilter === 'elaboracao'
-                              ? 'bg-amber-600 text-white shadow-sm'
-                              : theme === 'dark'
-                                ? 'bg-slate-800/80 text-amber-400 hover:bg-slate-700/80 border border-slate-700'
-                                : 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
-                          }`}
-                        >
-                          <Clock size={11} /> Em Elaboração ({userAccessibleCourses.filter(c => !hasCourseVideo(c)).length})
                         </button>
                       </div>
 
@@ -2231,7 +2223,7 @@ export default function App() {
               isOpen={!!modalType} 
               type={modalType} 
               course={liveSelectedCourse} 
-              courses={courses}
+              courses={userAccessibleCourses}
               initialSeekTime={initialSeekTime}
               onTimeUpdateProgress={handleUpdateWatchProgress}
               onSelectCourse={(c) => {
@@ -2370,7 +2362,7 @@ export default function App() {
 
       {/* AI Assistant Chatbot with tool and voice capabilities */}
       <AIAssistant 
-        courses={courses} 
+        courses={userAccessibleCourses} 
         onOpenCourse={(course, type) => {
           setSelectedCourse(course);
           setModalType(type);
@@ -2423,14 +2415,14 @@ const HomeView: React.FC<{
   onOpenMedia?: (course: Course, type: 'video' | 'pdf', seekTime?: number) => void,
   watchProgress?: Record<string, WatchProgressItem>
 }> = ({ onNavigate, theme, courses = [], completedCourses = [], userAllowedSectors = SECTORS, isAdmin = false, onOpenMedia, watchProgress = {} }) => {
-  const count7Edu = courses.filter(c => c.system === '7Edu').length || 10;
-  const countTotvs = courses.filter(c => c.system === 'TOTVS').length || 16;
+  const count7Edu = courses.filter(c => c.system === '7Edu').length;
+  const countTotvs = courses.filter(c => c.system === 'TOTVS').length;
 
   const completed7Edu = courses.filter(c => c.system === '7Edu' && completedCourses.includes(c.id)).length;
   const completedTotvs = courses.filter(c => c.system === 'TOTVS' && completedCourses.includes(c.id)).length;
 
-  const percent7Edu = Math.round((completed7Edu / count7Edu) * 100) || 0;
-  const percentTotvs = Math.round((completedTotvs / countTotvs) * 100) || 0;
+  const percent7Edu = count7Edu > 0 ? Math.round((completed7Edu / count7Edu) * 100) : 0;
+  const percentTotvs = countTotvs > 0 ? Math.round((completedTotvs / countTotvs) * 100) : 0;
 
   const featuredCourses = courses.slice(0, 3);
 
@@ -2620,7 +2612,7 @@ const HomeView: React.FC<{
                 <div className="p-2 rounded-lg bg-blue-500/20 text-blue-400">
                   <BookOpen size={18} />
                 </div>
-                <span className="font-display text-xl font-bold text-white">25 Aulas</span>
+                <span className="font-display text-xl font-bold text-white">{courses.length} {courses.length === 1 ? 'Aula' : 'Aulas'}</span>
               </div>
               <p className="text-xs text-slate-400 font-medium">Procedimentos cadastrados</p>
             </div>
@@ -3795,6 +3787,7 @@ const AdminView: React.FC<{
       videoUrl: cleanVideoUrl,
       pdfUrl: cleanPdfUrl,
       description: finalDescription,
+      status: (cleanVideoUrl || cleanPdfUrl) ? 'ativa' : 'inativa',
       createdAt: editingCourse?.createdAt || Date.now()
     };
 
@@ -4172,7 +4165,7 @@ const AdminView: React.FC<{
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         {[
           { label: 'Total de Usuários', value: users.length, icon: <Users className="text-blue-600 dark:text-blue-400" size={22} />, bg: 'bg-blue-50 dark:bg-blue-950/40' },
-          { label: 'Aulas Ativas', value: courses.length, icon: <GraduationCap className="text-indigo-600 dark:text-indigo-400" size={22} />, bg: 'bg-indigo-50 dark:bg-indigo-950/40' },
+          { label: 'Aulas Ativas', value: courses.filter(isCourseAvailableInPortal).length, icon: <GraduationCap className="text-indigo-600 dark:text-indigo-400" size={22} />, bg: 'bg-indigo-50 dark:bg-indigo-950/40' },
           { label: 'Sistemas', value: '2', icon: <LayoutDashboard className="text-emerald-600 dark:text-emerald-400" size={22} />, bg: 'bg-emerald-50 dark:bg-emerald-950/40' },
         ].map((stat, i) => (
           <div key={i} className={`p-6 rounded-2xl border transition-colors flex items-center gap-4 ${
@@ -4377,9 +4370,9 @@ const AdminView: React.FC<{
                                   {sec}
                                 </span>
                               ))}
-                              {!hasCourseVideo(course) ? (
+                              {!isCourseAvailableInPortal(course) ? (
                                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center gap-1">
-                                  <VideoOff size={11} /> Sem Vídeo (Oculto)
+                                  <VideoOff size={11} /> Em Elaboração (Oculto)
                                 </span>
                               ) : (
                                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-1">
@@ -4468,9 +4461,9 @@ const AdminView: React.FC<{
                                   {sec}
                                 </span>
                               ))}
-                              {!hasCourseVideo(course) ? (
+                              {!isCourseAvailableInPortal(course) ? (
                                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center gap-1">
-                                  <VideoOff size={11} /> Sem Vídeo (Oculto)
+                                  <VideoOff size={11} /> Em Elaboração (Oculto)
                                 </span>
                               ) : (
                                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-1">
@@ -5124,7 +5117,7 @@ const AdminView: React.FC<{
                           </div>
                           <div className="w-full aspect-video max-h-[180px] rounded-lg overflow-hidden bg-black flex items-center justify-center">
                             {(() => {
-                              const previewUrl = getDirectStreamOrEmbedUrl(newCourse.videoUrl, 'proxy');
+                              const previewUrl = getDirectStreamOrEmbedUrl(newCourse.videoUrl);
                               return isDirectVideo(previewUrl) ? (
                                 <video
                                   key={previewUrl}
@@ -5413,13 +5406,8 @@ const getEmbedUrl = (url: string) => {
   }
 
   // 6. Google Drive Video
-  if (parsedUrl.includes('drive.google.com')) {
-    let fileId = '';
-    if (parsedUrl.includes('/file/d/')) {
-      fileId = parsedUrl.split('/file/d/')[1]?.split('/')[0] || '';
-    } else if (parsedUrl.includes('id=')) {
-      fileId = parsedUrl.split('id=')[1]?.split('&')[0] || '';
-    }
+  if (isGoogleDriveUrl(parsedUrl)) {
+    const fileId = extractGoogleDriveId(parsedUrl);
     if (fileId) {
       return `https://drive.google.com/file/d/${fileId}/preview`;
     }
@@ -5499,7 +5487,7 @@ const getEmbedUrl = (url: string) => {
   return parsedUrl;
 };
 
-const getDirectStreamOrEmbedUrl = (url: string, driveMode: 'proxy' | 'mse' | 'iframe' = 'proxy') => {
+const getDirectStreamOrEmbedUrl = (url: string) => {
   if (!url || url.trim() === '') return '';
   const trimmed = url.trim();
   if (trimmed.toLowerCase().endsWith('.pdf')) {
@@ -5508,9 +5496,6 @@ const getDirectStreamOrEmbedUrl = (url: string, driveMode: 'proxy' | 'mse' | 'if
   if (isGoogleDriveUrl(trimmed)) {
     const driveId = extractGoogleDriveId(trimmed);
     if (driveId) {
-      if (driveMode === 'proxy' || driveMode === 'mse') {
-        return `/api/stream-drive?id=${driveId}`;
-      }
       return `https://drive.google.com/file/d/${driveId}/preview`;
     }
   }
@@ -5557,9 +5542,6 @@ const MediaModal: React.FC<{
   const [hudMessage, setHudMessage] = useState<string | null>(null);
   const [showShortcutsModal, setShowShortcutsModal] = useState(false);
   const [hasAppliedInitialSeek, setHasAppliedInitialSeek] = useState(false);
-  const [driveStreamMode, setDriveStreamMode] = useState<'proxy' | 'mse' | 'iframe'>('proxy');
-  const mseControllerRef = React.useRef<DriveMseController | null>(null);
-  const mseProbeInFlightRef = React.useRef(false);
 
   const triggerHud = (msg: string) => {
     setHudMessage(msg);
@@ -5582,14 +5564,10 @@ const MediaModal: React.FC<{
     if (!isOpen || !course) {
       setResolvedVideoUrl('');
       setResolvedPdfUrl('');
-      setDriveStreamMode('proxy');
-      mseProbeInFlightRef.current = false;
       return;
     }
 
     setUseIframeFallback(false);
-    setDriveStreamMode('proxy');
-    mseProbeInFlightRef.current = false;
     let active = true;
     let localVideoUrlBlob = '';
     let localPdfUrlBlob = '';
@@ -5712,13 +5690,11 @@ const MediaModal: React.FC<{
     return () => {
       (window as any).__videoPlayer = null;
     };
-  }, [isOpen, currentTab, course, resolvedVideoUrl, driveStreamMode]);
+  }, [isOpen, currentTab, course, resolvedVideoUrl]);
 
   useEffect(() => {
     if (isOpen && course) {
       userPausedRef.current = false;
-      setDriveStreamMode('proxy');
-      mseProbeInFlightRef.current = false;
       setVideoState('loading');
       setIsPlaying(false);
       setHasAppliedInitialSeek(false);
@@ -5731,7 +5707,7 @@ const MediaModal: React.FC<{
         logs.push(`URL original recebida: ${course.videoUrl}`);
         const typeStr = getUrlType(course.videoUrl);
         logs.push(`Tipo de mídia identificada: ${typeStr}`);
-        const converted = getDirectStreamOrEmbedUrl(course.videoUrl, 'proxy');
+        const converted = getDirectStreamOrEmbedUrl(course.videoUrl);
         logs.push(`URL convertida para reprodução: ${converted}`);
       } else {
         logs.push(`Aviso: Este treinamento não possui URL de vídeo cadastrada.`);
@@ -5740,47 +5716,16 @@ const MediaModal: React.FC<{
     }
   }, [isOpen, course, initialSeekTime]);
 
-  // Attach MP4Box + MediaSource fallback when driveStreamMode === 'mse'
+  // Safety timeout so embedded players (Drive/YouTube/Vimeo) never get stuck behind the loading spinner
   useEffect(() => {
-    if (mseControllerRef.current) {
-      mseControllerRef.current.destroy();
-      mseControllerRef.current = null;
-    }
-
-    if (
-      !isOpen ||
-      currentTab !== 'video' ||
-      driveStreamMode !== 'mse' ||
-      !videoRef.current ||
-      !resolvedVideoUrl ||
-      !isGoogleDriveUrl(resolvedVideoUrl)
-    ) {
-      return;
-    }
-
-    const driveProxyUrl = getDirectStreamOrEmbedUrl(resolvedVideoUrl, 'mse');
-    if (!driveProxyUrl || !driveProxyUrl.includes('/api/stream-drive')) {
-      return;
-    }
-
-    addLog('Ativando reprodutor progressivo MSE integrado ao player do sistema.');
-    const controller = attachDriveMsePlayer(videoRef.current, driveProxyUrl, {
-      onLog: addLog,
-      onFatalError: (errMsg) => {
-        addLog(`MSE: ${errMsg}`);
-        setVideoState('error');
-        setIsPlaying(false);
-      },
-    });
-    mseControllerRef.current = controller;
-
-    return () => {
-      controller.destroy();
-      if (mseControllerRef.current === controller) {
-        mseControllerRef.current = null;
-      }
-    };
-  }, [isOpen, currentTab, driveStreamMode, resolvedVideoUrl, course?.id]);
+    if (!isOpen || currentTab !== 'video' || !resolvedVideoUrl) return;
+    const embedUrl = getDirectStreamOrEmbedUrl(resolvedVideoUrl);
+    if (!embedUrl || isDirectVideo(embedUrl)) return;
+    const timer = setTimeout(() => {
+      setVideoState(prev => (prev === 'loading' ? 'playing' : prev));
+    }, 1400);
+    return () => clearTimeout(timer);
+  }, [isOpen, currentTab, resolvedVideoUrl, course?.id]);
 
   // Keyboard Shortcuts Listener for Video Controls
   useEffect(() => {
@@ -5898,7 +5843,7 @@ const MediaModal: React.FC<{
   };
 
   const effectiveVideoUrl = resolvedVideoUrl && resolvedVideoUrl !== "" && !resolvedVideoUrl.startsWith('file://')
-    ? getDirectStreamOrEmbedUrl(resolvedVideoUrl, driveStreamMode)
+    ? getDirectStreamOrEmbedUrl(resolvedVideoUrl)
     : null;
 
   const videoSrc = effectiveVideoUrl || null;
@@ -6356,55 +6301,40 @@ const MediaModal: React.FC<{
 
                   {/* Vídeo Aula - Visível apenas quando tab === 'video' e possui vídeo */}
                   {videoSrc && currentTab === 'video' && (
-                    <div className="bg-slate-950 p-2 sm:p-4 flex flex-col gap-2.5">
-                      {/* Compact Informational Banner for Drive / OneDrive / SharePoint if account login is restricted */}
-                      {videoSrc && (videoSrc.includes('drive.google.com') || videoSrc.includes('sharepoint.com') || videoSrc.includes('onedrive.live.com')) && (
-                        <div className="max-w-5xl mx-auto w-full bg-amber-950/40 border border-amber-500/30 text-amber-200/90 px-3 py-1.5 rounded-lg flex items-center justify-between gap-2 text-[10px] sm:text-xs text-left">
-                          <p className="truncate flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-                            <span className="font-bold text-amber-200">Player Integrado</span>
-                            <span className="hidden sm:inline text-amber-300/80">(Se a nuvem solicitar login corporativo, use o botão ao lado)</span>
-                          </p>
-                          <a 
-                            href={course.videoUrl} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1 px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold rounded-md text-[10px] sm:text-xs shrink-0 border border-amber-500/40 transition-all active:scale-95"
-                          >
-                            <ExternalLink size={11} />
-                            Abrir em Nova Aba
-                          </a>
-                        </div>
-                      )}
+                    <div className="bg-gradient-to-b from-[#070B14] via-[#0B1120] to-[#070B14] p-2.5 sm:p-5 flex flex-col gap-3 relative overflow-hidden">
+                      {/* Ambient Theater Glow */}
+                      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[220px] bg-blue-600/15 blur-3xl rounded-full" />
 
                       {/* Video Container - Proporção adaptada para mobile e desktop sem cortar o player */}
                       <div 
                         ref={containerRef}
-                        className={`group relative flex flex-col items-center justify-center bg-black overflow-hidden mx-auto transition-all ${
+                        className={`group relative flex flex-col items-center justify-center overflow-hidden mx-auto transition-all ${
                           isFullscreen 
-                            ? 'fixed inset-0 z-50 w-screen h-screen bg-slate-950 flex flex-col justify-between p-2 sm:p-4 overflow-y-auto' 
-                            : 'w-full max-w-5xl mx-auto flex flex-col gap-2.5'
+                            ? 'fixed inset-0 z-50 w-screen h-screen bg-[#070B14] flex flex-col justify-between p-2 sm:p-4 overflow-y-auto' 
+                            : 'w-full max-w-5xl mx-auto flex flex-col gap-3'
                         }`}
                       >
                         {/* Viewport do Vídeo */}
                         <div className={`relative w-full flex items-center justify-center bg-black overflow-hidden ${
                           isFullscreen 
-                            ? 'flex-1 w-full min-h-0 rounded-2xl border border-slate-800/80' 
-                            : isDirectVideo(videoSrc)
-                              ? 'w-full aspect-video min-h-[220px] sm:min-h-[420px] rounded-xl shadow-2xl border border-slate-800 ring-1 ring-slate-800'
-                              : 'w-full min-h-[290px] xs:min-h-[320px] sm:min-h-[480px] aspect-[16/11] sm:aspect-video rounded-xl shadow-2xl border border-slate-800 ring-1 ring-slate-800'
+                            ? 'flex-1 w-full min-h-0 rounded-2xl border border-white/10 shadow-2xl' 
+                            : 'w-full aspect-video min-h-[240px] sm:min-h-[450px] rounded-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] border border-white/10 ring-1 ring-blue-500/15'
                         }`}>
                           {/* Loading Ring overlay */}
                           {videoState === 'loading' && (
-                            <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center gap-2 z-30 pointer-events-none">
-                              <Loader2 className="animate-spin text-blue-500" size={28} />
-                              <span className="text-[10px] sm:text-xs font-bold text-slate-300 tracking-wider uppercase">Carregando aula...</span>
+                            <div className="absolute inset-0 bg-[#070B14]/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2.5 z-30 pointer-events-none">
+                              <div className="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center">
+                                <Loader2 className="animate-spin text-blue-400" size={24} />
+                              </div>
+                              <span className="text-[11px] sm:text-xs font-bold text-slate-300 tracking-wider uppercase">
+                                Carregando aula...
+                              </span>
                             </div>
                           )}
 
-                          {/* Status and Shortcuts Overlays on Screen */}
-                          <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-2">
-                            {hasDirectVideoPlayer && (
+                          {/* Status and Shortcuts Overlays on Screen (apenas para player HTML5 direto para não sobrepor controles do Drive) */}
+                          {hasDirectVideoPlayer && (
+                            <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-2">
                               <button
                                 onClick={() => setShowShortcutsModal(true)}
                                 className="px-2.5 py-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 backdrop-blur-md transition-all active:scale-95 flex items-center gap-1.5 shadow-md"
@@ -6413,21 +6343,21 @@ const MediaModal: React.FC<{
                                 <Keyboard size={13} className="text-blue-400" />
                                 <span className="hidden sm:inline">Atalhos</span>
                               </button>
-                            )}
 
-                            <span className={`px-2.5 py-1 text-[10px] sm:text-xs font-extrabold rounded-lg text-white flex items-center gap-1.5 backdrop-blur-md shadow-md border ${
-                              videoState === 'loading' ? 'bg-amber-600/80 border-amber-500/50' :
-                              videoState === 'playing' ? 'bg-emerald-600/80 border-emerald-500/50' :
-                              videoState === 'error' ? 'bg-red-600/80 border-red-500/50' :
-                              'bg-slate-700/80 border-slate-600/50'
-                            }`}>
-                              <span className={`w-2 h-2 rounded-full bg-white ${videoState === 'playing' || videoState === 'loading' ? 'animate-ping' : ''}`} />
-                              {videoState === 'loading' ? 'Carregando' :
-                               videoState === 'playing' ? 'Reproduzindo' :
-                               videoState === 'error' ? 'Acesso Restrito' :
-                               'Pausado'}
-                            </span>
-                          </div>
+                              <span className={`px-2.5 py-1 text-[10px] sm:text-xs font-extrabold rounded-lg text-white flex items-center gap-1.5 backdrop-blur-md shadow-md border ${
+                                videoState === 'loading' ? 'bg-amber-600/80 border-amber-500/50' :
+                                videoState === 'playing' ? 'bg-emerald-600/80 border-emerald-500/50' :
+                                videoState === 'error' ? 'bg-red-600/80 border-red-500/50' :
+                                'bg-slate-700/80 border-slate-600/50'
+                              }`}>
+                                <span className={`w-2 h-2 rounded-full bg-white ${videoState === 'playing' || videoState === 'loading' ? 'animate-ping' : ''}`} />
+                                {videoState === 'loading' ? 'Carregando' :
+                                 videoState === 'playing' ? 'Reproduzindo' :
+                                 videoState === 'error' ? 'Acesso Restrito' :
+                                 'Pausado'}
+                              </span>
+                            </div>
+                          )}
 
                           {/* Central Feedback HUD Indicator */}
                           <AnimatePresence>
@@ -6446,9 +6376,9 @@ const MediaModal: React.FC<{
                           {hasDirectVideoPlayer ? (
                             <>
                               <video
-                                key={`${course.id}-${videoSrc}-${driveStreamMode === 'mse' ? 'mse' : 'direct'}`}
+                                key={`${course.id}-${videoSrc}`}
                                 ref={videoRef}
-                                src={driveStreamMode === 'mse' ? undefined : (videoSrc || undefined)}
+                                src={videoSrc || undefined}
                                 preload="metadata"
                                 className="w-full h-full object-contain cursor-pointer"
                                 controls={false}
@@ -6496,36 +6426,6 @@ const MediaModal: React.FC<{
                                 onError={() => {
                                   const mediaErr = videoRef.current?.error;
                                   if (mediaErr && mediaErr.code >= 2) {
-                                    if (isGoogleDriveUrl(resolvedVideoUrl) && driveStreamMode === 'proxy' && videoSrc && !mseProbeInFlightRef.current) {
-                                      mseProbeInFlightRef.current = true;
-                                      setVideoState('loading');
-                                      addLog("Verificando stream direto para alternar para reprodução MSE no player do sistema.");
-                                      fetch(videoSrc, {
-                                        method: 'GET',
-                                        credentials: 'same-origin',
-                                        headers: { Range: 'bytes=0-1023' },
-                                      })
-                                        .then((probeResp) => {
-                                          const ct = (probeResp.headers.get('content-type') || '').toLowerCase();
-                                          probeResp.body?.cancel().catch(() => {});
-                                          if ((probeResp.ok || probeResp.status === 206) && !ct.includes('text/html') && !ct.includes('pdf')) {
-                                            setDriveStreamMode('mse');
-                                            return;
-                                          }
-                                          setVideoState('error');
-                                          setIsPlaying(false);
-                                          addLog(`Arquivo inacessível para stream direto (HTTP ${probeResp.status}).`);
-                                        })
-                                        .catch(() => {
-                                          setVideoState('error');
-                                          setIsPlaying(false);
-                                          addLog('Falha de rede ao verificar stream do vídeo.');
-                                        })
-                                        .finally(() => {
-                                          mseProbeInFlightRef.current = false;
-                                        });
-                                      return;
-                                    }
                                     setVideoState('error');
                                     setIsPlaying(false);
                                     addLog(`Não foi possível reproduzir o vídeo diretamente (código ${mediaErr.code}).`);
@@ -6544,8 +6444,6 @@ const MediaModal: React.FC<{
                                     <button
                                       type="button"
                                       onClick={() => {
-                                        mseProbeInFlightRef.current = false;
-                                        setDriveStreamMode('proxy');
                                         setVideoState('loading');
                                         if (videoRef.current) {
                                           videoRef.current.load();
@@ -6591,32 +6489,33 @@ const MediaModal: React.FC<{
                               </AnimatePresence>
                             </>
                           ) : (
-                            <div className="w-full h-full relative">
-                              {/* External iframe player (YouTube, Vimeo, SharePoint, OneDrive) */}
+                            <div className="w-full h-full relative bg-black">
+                              {/* Modern Embedded Player (Google Drive / YouTube / Vimeo / SharePoint / OneDrive) */}
                               <iframe
+                                key={`${course.id}-${videoSrc}`}
                                 ref={iframeRef}
                                 src={videoSrc || undefined}
-                                className="w-full h-full border-0 rounded-xl"
+                                className="w-full h-full border-0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                                 allowFullScreen
-                                title="Vídeo Aula"
+                                title={course.title || 'Vídeo Aula'}
                                 onLoad={() => {
                                   setVideoState('playing');
-                                  addLog("Iframe carregado e pronto.");
+                                  addLog("Player incorporado carregado e pronto.");
                                 }}
                                 onError={() => {
                                   setVideoState('error');
-                                  addLog("Falha ao embutir link no iframe.");
+                                  addLog("Falha ao carregar player incorporado.");
                                 }}
                               ></iframe>
                             </div>
                           )}
                         </div>
 
-                        {/* Integrated Action & Navigation Bar below player - Single Player Sync */}
-                        <div className="max-w-5xl mx-auto w-full bg-slate-900/95 dark:bg-[#0F172A]/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col gap-3.5 text-white border border-slate-800 shadow-2xl">
-                          {hasDirectVideoPlayer && (
-                            /* Linha 1: Linha do Tempo interativa e Controles de Progresso (exclusivo do player do sistema) */
+                        {/* Modern Studio Action Bar below player */}
+                        {hasDirectVideoPlayer ? (
+                          <div className="max-w-5xl mx-auto w-full bg-slate-900/95 dark:bg-[#0F172A]/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col gap-3.5 text-white border border-slate-800 shadow-2xl">
+                            {/* Linha 1: Linha do Tempo interativa e Controles de Progresso */}
                             <div className="flex items-center gap-3 px-3.5 py-2.5 bg-slate-950/90 rounded-2xl border border-slate-800/90 shadow-inner">
                               <button
                                 onClick={handlePlayPause}
@@ -6661,85 +6560,175 @@ const MediaModal: React.FC<{
                                 {duration ? Math.round((currentTime / duration) * 100) : 0}%
                               </span>
                             </div>
-                          )}
 
-                          {/* Linha 2: Grade Completa de Controles Interativos */}
-                          <div className={`flex flex-wrap items-center gap-3 pt-1 ${hasDirectVideoPlayer ? 'justify-between' : 'justify-end'}`}>
-                            {hasDirectVideoPlayer && (
-                              <>
-                                {/* Bloco 1: Voltar e Avançar 10s */}
-                                <div className="flex items-center gap-2">
-                                  <button
-                                    onClick={() => handleSeek(-10)}
-                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-black bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700/80 active:scale-95 transition-all shadow-sm"
-                                    title="Voltar 10 segundos (← ou J)"
-                                  >
-                                    <RotateCcw size={15} className="text-blue-400 shrink-0" />
-                                    <span>-10s</span>
-                                  </button>
+                            {/* Linha 2: Controles de Reprodução & Navegação */}
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                              <div className="flex items-center gap-2">
+                                <button
+                                  onClick={() => handleSeek(-10)}
+                                  className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-black bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700/80 active:scale-95 transition-all shadow-sm"
+                                  title="Voltar 10 segundos (← ou J)"
+                                >
+                                  <RotateCcw size={15} className="text-blue-400 shrink-0" />
+                                  <span>-10s</span>
+                                </button>
 
-                                  <button
-                                    onClick={() => handleSeek(10)}
-                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-black bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700/80 active:scale-95 transition-all shadow-sm"
-                                    title="Avançar 10 segundos (→ ou L)"
-                                  >
-                                    <span>+10s</span>
-                                    <RotateCw size={15} className="text-blue-400 shrink-0" />
-                                  </button>
+                                <button
+                                  onClick={() => handleSeek(10)}
+                                  className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-black bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700/80 active:scale-95 transition-all shadow-sm"
+                                  title="Avançar 10 segundos (→ ou L)"
+                                >
+                                  <span>+10s</span>
+                                  <RotateCw size={15} className="text-blue-400 shrink-0" />
+                                </button>
+                              </div>
+
+                              <div className="flex items-center gap-1 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800/90 shadow-inner">
+                                <div className="hidden xs:flex items-center gap-1 px-2 text-slate-400 text-[10px] font-black uppercase tracking-wider">
+                                  <Zap size={13} className="text-blue-400" />
+                                  <span>Velocidade</span>
                                 </div>
-
-                                {/* Bloco 2: Seletor de Velocidade (0.75x, 1x, 1.25x, 1.5x, 2x) */}
-                                <div className="flex items-center gap-1 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800/90 shadow-inner">
-                                  <div className="hidden xs:flex items-center gap-1 px-2 text-slate-400 text-[10px] font-black uppercase tracking-wider">
-                                    <Zap size={13} className="text-blue-400" />
-                                    <span>Velocidade</span>
-                                  </div>
-                                  <div className="flex items-center gap-1">
-                                    {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
-                                      <button
-                                        key={rate}
-                                        onClick={() => handleRateChange(rate)}
-                                        className={`px-2.5 py-1.5 rounded-xl text-xs transition-all active:scale-95 ${
-                                          playbackRate === rate
-                                            ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black shadow-md shadow-blue-600/35 ring-1 ring-blue-400/50'
-                                            : 'text-slate-300 hover:text-white hover:bg-slate-800/90 font-bold'
-                                        }`}
-                                        title={`Definir velocidade de reprodução para ${rate}x`}
-                                      >
-                                        {rate === 1 ? '1x' : `${rate}x`}
-                                      </button>
-                                    ))}
-                                  </div>
+                                <div className="flex items-center gap-1">
+                                  {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
+                                    <button
+                                      key={rate}
+                                      onClick={() => handleRateChange(rate)}
+                                      className={`px-2.5 py-1.5 rounded-xl text-xs transition-all active:scale-95 ${
+                                        playbackRate === rate
+                                          ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black shadow-md shadow-blue-600/35 ring-1 ring-blue-400/50'
+                                          : 'text-slate-300 hover:text-white hover:bg-slate-800/90 font-bold'
+                                      }`}
+                                      title={`Definir velocidade de reprodução para ${rate}x`}
+                                    >
+                                      {rate === 1 ? '1x' : `${rate}x`}
+                                    </button>
+                                  ))}
                                 </div>
+                              </div>
 
-                                {/* Bloco 3: Volume & Mudo */}
-                                <div className="flex items-center gap-2 bg-slate-950/90 px-3 py-2 rounded-2xl border border-slate-800/90 shadow-inner">
-                                  <button
-                                    onClick={handleMuteToggle}
-                                    className="text-slate-300 hover:text-white p-1 transition-colors active:scale-90"
-                                    title={isMuted ? "Ativar som (M)" : "Silenciar (M)"}
+                              <div className="flex items-center gap-2 bg-slate-950/90 px-3 py-2 rounded-2xl border border-slate-800/90 shadow-inner">
+                                <button
+                                  onClick={handleMuteToggle}
+                                  className="text-slate-300 hover:text-white p-1 transition-colors active:scale-90"
+                                  title={isMuted ? "Ativar som (M)" : "Silenciar (M)"}
+                                >
+                                  {isMuted || volume === 0 ? <VolumeX size={17} className="text-red-400" /> : volume < 0.5 ? <Volume1 size={17} /> : <Volume2 size={17} />}
+                                </button>
+                                <input
+                                  type="range"
+                                  min="0"
+                                  max="1"
+                                  step="0.05"
+                                  value={isMuted ? 0 : volume}
+                                  onChange={handleVolumeChange}
+                                  className="w-16 sm:w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                                  title="Ajustar volume (↑ / ↓)"
+                                />
+                              </div>
+
+                              <div className="flex items-center gap-2">
+                                <button
+                                  onClick={handleFullscreen}
+                                  className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white rounded-xl text-xs font-black border border-slate-700 active:scale-95 transition-all shadow-sm"
+                                  title={isFullscreen ? "Sair da tela cheia (F)" : "Modo tela cheia (F)"}
+                                >
+                                  {isFullscreen ? <Minimize2 size={15} className="text-amber-400" /> : <Maximize size={15} className="text-blue-400" />}
+                                  <span className="hidden sm:inline">{isFullscreen ? 'Sair' : 'Tela Cheia'}</span>
+                                </button>
+
+                                <button
+                                  onClick={onPrev}
+                                  disabled={!onPrev}
+                                  className={`flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl text-xs font-black transition-all ${
+                                    onPrev
+                                      ? 'bg-slate-800/90 text-slate-200 hover:text-white hover:bg-slate-700 border border-slate-700 active:scale-95 shadow-sm'
+                                      : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
+                                  }`}
+                                  title="Aula Anterior"
+                                >
+                                  <ChevronLeft size={15} />
+                                  <span className="hidden sm:inline">Anterior</span>
+                                </button>
+
+                                <button
+                                  onClick={onNext}
+                                  disabled={!onNext}
+                                  className={`flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl text-xs font-black transition-all ${
+                                    onNext
+                                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-600/25 active:scale-95 ring-1 ring-blue-400/30'
+                                      : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
+                                  }`}
+                                  title="Próxima Aula"
+                                >
+                                  <span className="hidden sm:inline">Próxima</span>
+                                  <ChevronRight size={15} />
+                                </button>
+
+                                {course.videoUrl && (
+                                  <a
+                                    href={course.videoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hidden md:flex items-center justify-center gap-1 px-2.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold border border-slate-700 transition-all"
+                                    title="Abrir arquivo de mídia original em nova aba"
                                   >
-                                    {isMuted || volume === 0 ? <VolumeX size={17} className="text-red-400" /> : volume < 0.5 ? <Volume1 size={17} /> : <Volume2 size={17} />}
-                                  </button>
-                                  <input
-                                    type="range"
-                                    min="0"
-                                    max="1"
-                                    step="0.05"
-                                    value={isMuted ? 0 : volume}
-                                    onChange={handleVolumeChange}
-                                    className="w-16 sm:w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
-                                    title="Ajustar volume (↑ / ↓)"
-                                  />
-                                </div>
-                              </>
-                            )}
+                                    <ExternalLink size={13} />
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          /* Barra Moderna Exclusiva para Player Incorporado */
+                          <div className="max-w-5xl mx-auto w-full bg-slate-900/90 dark:bg-[#0F172A]/95 backdrop-blur-xl rounded-2xl px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-white border border-white/10 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.75)]">
+                            {/* Lado Esquerdo: Informações da Aula e Status */}
+                            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-wrap">
+                              <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800/90">
+                                <span className={`w-2 h-2 rounded-full ${videoState === 'loading' ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'}`} />
+                                <span className="text-[11px] font-black tracking-wide text-slate-200 uppercase">
+                                  {videoState === 'loading' ? 'Carregando' : 'Videoaula'}
+                                </span>
+                              </div>
 
-                            {/* Bloco 4: Tela Cheia & Navegação */}
-                            <div className="flex items-center gap-2">
+                              <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                                <span className="flex items-center gap-1 text-slate-300">
+                                  <Clock size={13} className="text-blue-400" />
+                                  {course.duration}
+                                </span>
+                                <span className="text-slate-700">•</span>
+                                <span className="text-slate-300">{course.difficulty}</span>
+                              </div>
+
+                              <button
+                                onClick={() => onToggleComplete?.(course.id)}
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all active:scale-95 border ${
+                                  isCompleted
+                                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25'
+                                    : 'bg-slate-800/90 hover:bg-emerald-600 text-slate-200 hover:text-white border-slate-700 hover:border-emerald-500'
+                                }`}
+                                title={isCompleted ? 'Aula concluída' : 'Marcar aula como concluída'}
+                              >
+                                <CheckCircle2 size={14} className={isCompleted ? 'text-emerald-400' : 'text-slate-400'} />
+                                <span>{isCompleted ? 'Concluída' : 'Concluir Aula'}</span>
+                              </button>
+                            </div>
+
+                            {/* Lado Direito: Ações Rápidas & Navegação */}
+                            <div className="flex items-center gap-2 ml-auto flex-wrap">
+                              {pdfSrc && (
+                                <button
+                                  onClick={() => setCurrentTab('pdf')}
+                                  className="flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded-xl text-xs font-bold border border-emerald-500/30 active:scale-95 transition-all"
+                                  title="Abrir material em PDF desta aula"
+                                >
+                                  <FileText size={14} />
+                                  <span className="hidden md:inline">PDF</span>
+                                </button>
+                              )}
+
                               <button
                                 onClick={handleFullscreen}
-                                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white rounded-xl text-xs font-black border border-slate-700 active:scale-95 transition-all shadow-sm"
+                                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white rounded-xl text-xs font-black border border-slate-700/80 active:scale-95 transition-all"
                                 title={isFullscreen ? "Sair da tela cheia (F)" : "Modo tela cheia (F)"}
                               >
                                 {isFullscreen ? <Minimize2 size={15} className="text-amber-400" /> : <Maximize size={15} className="text-blue-400" />}
@@ -6749,9 +6738,9 @@ const MediaModal: React.FC<{
                               <button
                                 onClick={onPrev}
                                 disabled={!onPrev}
-                                className={`flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl text-xs font-black transition-all ${
+                                className={`flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl text-xs font-black transition-all ${
                                   onPrev
-                                    ? 'bg-slate-800/90 text-slate-200 hover:text-white hover:bg-slate-700 border border-slate-700 active:scale-95 shadow-sm'
+                                    ? 'bg-slate-800/90 text-slate-200 hover:text-white hover:bg-slate-700 border border-slate-700/80 active:scale-95'
                                     : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
                                 }`}
                                 title="Aula Anterior"
@@ -6763,9 +6752,9 @@ const MediaModal: React.FC<{
                               <button
                                 onClick={onNext}
                                 disabled={!onNext}
-                                className={`flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl text-xs font-black transition-all ${
+                                className={`flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-xs font-black transition-all ${
                                   onNext
-                                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-600/25 active:scale-95 ring-1 ring-blue-400/30'
+                                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-600/30 active:scale-95 ring-1 ring-blue-400/40'
                                     : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
                                 }`}
                                 title="Próxima Aula"
@@ -6773,22 +6762,9 @@ const MediaModal: React.FC<{
                                 <span className="hidden sm:inline">Próxima</span>
                                 <ChevronRight size={15} />
                               </button>
-
-                              {course.videoUrl && (
-                                <a
-                                  href={course.videoUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="hidden md:flex items-center justify-center gap-1 px-2.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold border border-slate-700 transition-all"
-                                  title="Abrir arquivo de mídia original em nova aba"
-                                >
-                                  <ExternalLink size={13} />
-                                </a>
-                              )}
                             </div>
-
                           </div>
-                        </div>
+                        )}
 
                         {/* Modal Popover de Atalhos de Teclado */}
                         <AnimatePresence>
