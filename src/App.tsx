@@ -5128,6 +5128,7 @@ const AdminView: React.FC<{
                                 <video
                                   key={previewUrl}
                                   src={previewUrl}
+                                  crossOrigin={previewUrl.includes('drive.usercontent.google.com') ? 'anonymous' : undefined}
                                   controls
                                   preload="metadata"
                                   className="w-full h-full object-contain"
@@ -5284,7 +5285,12 @@ const isDirectVideo = (url: string) => {
   if (!url) return false;
   const lower = url.trim().toLowerCase();
   
-  if (lower.includes('/api/stream-drive') || lower.startsWith('/uploads/') || lower.includes('/uploads/')) {
+  if (
+    lower.includes('/api/stream-drive') ||
+    lower.includes('drive.usercontent.google.com') ||
+    lower.startsWith('/uploads/') ||
+    lower.includes('/uploads/')
+  ) {
     return true;
   }
 
@@ -5493,7 +5499,7 @@ const getEmbedUrl = (url: string) => {
   return parsedUrl;
 };
 
-const getDirectStreamOrEmbedUrl = (url: string) => {
+const getDirectStreamOrEmbedUrl = (url: string, driveMode: 'cdn' | 'proxy' | 'iframe' = 'cdn') => {
   if (!url || url.trim() === '') return '';
   const trimmed = url.trim();
   if (trimmed.toLowerCase().endsWith('.pdf')) {
@@ -5502,7 +5508,13 @@ const getDirectStreamOrEmbedUrl = (url: string) => {
   if (isGoogleDriveUrl(trimmed)) {
     const driveId = extractGoogleDriveId(trimmed);
     if (driveId) {
-      return `/api/stream-drive?id=${driveId}`;
+      if (driveMode === 'cdn') {
+        return `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
+      }
+      if (driveMode === 'proxy') {
+        return `/api/stream-drive?id=${driveId}`;
+      }
+      return `https://drive.google.com/file/d/${driveId}/preview`;
     }
   }
   return getEmbedUrl(trimmed);
@@ -5548,6 +5560,7 @@ const MediaModal: React.FC<{
   const [hudMessage, setHudMessage] = useState<string | null>(null);
   const [showShortcutsModal, setShowShortcutsModal] = useState(false);
   const [hasAppliedInitialSeek, setHasAppliedInitialSeek] = useState(false);
+  const [driveStreamMode, setDriveStreamMode] = useState<'cdn' | 'proxy' | 'iframe'>('cdn');
 
   const triggerHud = (msg: string) => {
     setHudMessage(msg);
@@ -5570,10 +5583,12 @@ const MediaModal: React.FC<{
     if (!isOpen || !course) {
       setResolvedVideoUrl('');
       setResolvedPdfUrl('');
+      setDriveStreamMode('cdn');
       return;
     }
 
     setUseIframeFallback(false);
+    setDriveStreamMode('cdn');
     let active = true;
     let localVideoUrlBlob = '';
     let localPdfUrlBlob = '';
@@ -5696,11 +5711,12 @@ const MediaModal: React.FC<{
     return () => {
       (window as any).__videoPlayer = null;
     };
-  }, [isOpen, currentTab, course, resolvedVideoUrl]);
+  }, [isOpen, currentTab, course, resolvedVideoUrl, driveStreamMode]);
 
   useEffect(() => {
     if (isOpen && course) {
       userPausedRef.current = false;
+      setDriveStreamMode('cdn');
       setVideoState('loading');
       setIsPlaying(false);
       setHasAppliedInitialSeek(false);
@@ -5713,7 +5729,7 @@ const MediaModal: React.FC<{
         logs.push(`URL original recebida: ${course.videoUrl}`);
         const typeStr = getUrlType(course.videoUrl);
         logs.push(`Tipo de mídia identificada: ${typeStr}`);
-        const converted = getDirectStreamOrEmbedUrl(course.videoUrl);
+        const converted = getDirectStreamOrEmbedUrl(course.videoUrl, 'cdn');
         logs.push(`URL convertida para reprodução: ${converted}`);
       } else {
         logs.push(`Aviso: Este treinamento não possui URL de vídeo cadastrada.`);
@@ -5838,7 +5854,7 @@ const MediaModal: React.FC<{
   };
 
   const effectiveVideoUrl = resolvedVideoUrl && resolvedVideoUrl !== "" && !resolvedVideoUrl.startsWith('file://')
-    ? getDirectStreamOrEmbedUrl(resolvedVideoUrl)
+    ? getDirectStreamOrEmbedUrl(resolvedVideoUrl, driveStreamMode)
     : null;
 
   const videoSrc = effectiveVideoUrl || null;
@@ -6389,6 +6405,7 @@ const MediaModal: React.FC<{
                                 key={`${course.id}-${videoSrc}`}
                                 ref={videoRef}
                                 src={videoSrc || undefined}
+                                crossOrigin={videoSrc?.includes('drive.usercontent.google.com') ? 'anonymous' : undefined}
                                 preload="metadata"
                                 className="w-full h-full object-contain cursor-pointer"
                                 controls={false}
@@ -6436,6 +6453,20 @@ const MediaModal: React.FC<{
                                 onError={() => {
                                   const mediaErr = videoRef.current?.error;
                                   if (mediaErr && mediaErr.code >= 2) {
+                                    if (isGoogleDriveUrl(resolvedVideoUrl)) {
+                                      if (driveStreamMode === 'cdn') {
+                                        addLog("Alternando stream direto do Drive para rota de contingência do servidor.");
+                                        setVideoState('loading');
+                                        setDriveStreamMode('proxy');
+                                        return;
+                                      }
+                                      if (driveStreamMode === 'proxy') {
+                                        addLog("Alternando para janela incorporada autorizada do Google Drive.");
+                                        setVideoState('loading');
+                                        setDriveStreamMode('iframe');
+                                        return;
+                                      }
+                                    }
                                     setVideoState('error');
                                     setIsPlaying(false);
                                     addLog(`Não foi possível reproduzir o vídeo diretamente (código ${mediaErr.code}).`);
@@ -6454,8 +6485,9 @@ const MediaModal: React.FC<{
                                     <button
                                       type="button"
                                       onClick={() => {
+                                        setDriveStreamMode('cdn');
+                                        setVideoState('loading');
                                         if (videoRef.current) {
-                                          setVideoState('loading');
                                           videoRef.current.load();
                                         }
                                       }}
