@@ -118,42 +118,126 @@ app.post("/api/upload", async (req, res) => {
   }
 });
 
+const MAX_DRIVE_CHUNK_BYTES = 4 * 1024 * 1024; // 4 MiB per HTTP 206 chunk (avoids Cloud Run 32 MiB HTTP/1.1 response limit)
+
+const buildCappedRangeHeader = (rangeHeader: string | undefined): string => {
+  if (!rangeHeader) {
+    return `bytes=0-${MAX_DRIVE_CHUNK_BYTES - 1}`;
+  }
+  const match = rangeHeader.trim().match(/^bytes=(\d*)-(\d*)$/i);
+  if (!match) {
+    return `bytes=0-${MAX_DRIVE_CHUNK_BYTES - 1}`;
+  }
+  const [, startStr, endStr] = match;
+  if (startStr !== "" && endStr !== "") {
+    const start = parseInt(startStr, 10);
+    const end = parseInt(endStr, 10);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) {
+      return `bytes=0-${MAX_DRIVE_CHUNK_BYTES - 1}`;
+    }
+    const cappedEnd = Math.min(end, start + MAX_DRIVE_CHUNK_BYTES - 1);
+    return `bytes=${start}-${cappedEnd}`;
+  }
+  if (startStr !== "") {
+    const start = parseInt(startStr, 10);
+    if (!Number.isFinite(start) || start < 0) {
+      return `bytes=0-${MAX_DRIVE_CHUNK_BYTES - 1}`;
+    }
+    return `bytes=${start}-${start + MAX_DRIVE_CHUNK_BYTES - 1}`;
+  }
+  if (endStr !== "") {
+    const suffix = parseInt(endStr, 10);
+    if (!Number.isFinite(suffix) || suffix <= 0) {
+      return `bytes=0-${MAX_DRIVE_CHUNK_BYTES - 1}`;
+    }
+    return `bytes=-${Math.min(suffix, MAX_DRIVE_CHUNK_BYTES)}`;
+  }
+  return `bytes=0-${MAX_DRIVE_CHUNK_BYTES - 1}`;
+};
+
 // Stream Google Drive video directly for full HTML5 player controls (seek, pause, speed)
 app.get("/api/stream-drive", async (req, res) => {
+  const upstreamController = new AbortController();
+  let clientAborted = false;
+
+  res.on("close", () => {
+    if (!res.writableFinished) {
+      clientAborted = true;
+      upstreamController.abort();
+    }
+  });
+
   try {
-    const fileId = (req.query.id as string || "").trim();
+    let fileId = (req.query.id as string || "").trim();
     if (!fileId) {
       return res.status(400).send("ID do arquivo Google Drive é obrigatório.");
     }
 
-    const driveUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
+    // Sanitize in case a full URL was passed
+    const match1 = fileId.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (match1 && match1[1]) fileId = match1[1];
+    const match2 = fileId.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (match2 && match2[1]) fileId = match2[1];
+
+    const driveUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
+    const isHead = req.method === "HEAD";
+    const upstreamRange = isHead
+      ? "bytes=0-0"
+      : buildCappedRangeHeader(req.headers.range as string | undefined);
+
     const clientHeaders: Record<string, string> = {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "Range": upstreamRange,
     };
-    if (req.headers.range) {
-      clientHeaders["Range"] = req.headers.range as string;
-    }
 
     let response = await fetch(driveUrl, {
       headers: clientHeaders,
       redirect: "follow",
+      signal: upstreamController.signal,
     });
 
-    // Fallback to uc?export=download if needed
+    // Fallback to uc?export=download&confirm=t if needed
     if (!response.ok && response.status !== 206) {
-      const fallbackUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+      const fallbackUrl = `https://drive.google.com/uc?export=download&id=${fileId}&confirm=t`;
       response = await fetch(fallbackUrl, {
         headers: clientHeaders,
         redirect: "follow",
+        signal: upstreamController.signal,
       });
     }
 
     if (!response.ok && response.status !== 206) {
+      console.warn(`[StreamDrive] Falha ao obter vídeo (${fileId}): status ${response.status}`);
       return res.status(response.status).send("Não foi possível carregar o vídeo do Google Drive.");
     }
 
+    const contentDisposition = (response.headers.get("content-disposition") || "").toLowerCase();
+    const upstreamType = (response.headers.get("content-type") || "").toLowerCase();
+    if (
+      contentDisposition.includes(".pdf") ||
+      upstreamType.includes("pdf") ||
+      upstreamType.includes("image") ||
+      upstreamType.includes("text/html")
+    ) {
+      return res.status(415).send("O arquivo fornecido não é um vídeo reproduzível ou requer permissão de acesso.");
+    }
+
+    if (isHead) {
+      const cr = response.headers.get("content-range") || "";
+      const totalSize = cr.split("/")[1];
+      await response.body?.cancel().catch(() => {});
+      res.status(200);
+      if (totalSize && /^\d+$/.test(totalSize)) {
+        res.setHeader("Content-Length", totalSize);
+      }
+      res.setHeader("Accept-Ranges", "bytes");
+      res.setHeader("Content-Type", upstreamType && upstreamType !== "application/octet-stream" ? upstreamType : "video/mp4");
+      res.setHeader("Cache-Control", "no-store");
+      return res.end();
+    }
+
     res.status(response.status);
-    
+
     // Copy important video headers
     const headersToForward = ["content-range", "content-length", "content-type", "accept-ranges"];
     headersToForward.forEach((h) => {
@@ -164,6 +248,7 @@ app.get("/api/stream-drive", async (req, res) => {
     });
 
     res.setHeader("Accept-Ranges", "bytes");
+    res.setHeader("Cache-Control", "no-store");
     if (!res.getHeader("content-type") || res.getHeader("content-type") === "application/octet-stream") {
       res.setHeader("Content-Type", "video/mp4");
     }
@@ -172,29 +257,55 @@ app.get("/api/stream-drive", async (req, res) => {
       return res.end();
     }
 
-    // Stream the video bytes
     const reader = response.body.getReader();
-    const pump = async () => {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (!res.write(value)) {
-          // Wait for drain if buffer is full
-          await new Promise((resolve) => res.once("drain", resolve));
-        }
-      }
-      res.end();
-    };
 
-    req.on("close", () => {
-      reader.cancel().catch(() => {});
+    res.once("close", () => {
+      if (!res.writableFinished) {
+        clientAborted = true;
+        reader.cancel().catch(() => {});
+      }
     });
 
-    await pump();
+    const waitForDrain = () =>
+      new Promise<void>((resolve) => {
+        if (clientAborted || res.destroyed || res.writableEnded) {
+          resolve();
+          return;
+        }
+        const finish = () => {
+          res.off("drain", finish);
+          res.off("close", finish);
+          res.off("error", finish);
+          resolve();
+        };
+        res.once("drain", finish);
+        res.once("close", finish);
+        res.once("error", finish);
+      });
+
+    while (!clientAborted && !res.destroyed && !res.writableEnded) {
+      const { done, value } = await reader.read();
+      if (done || clientAborted || res.destroyed || res.writableEnded) break;
+      if (!res.write(value)) {
+        await waitForDrain();
+      }
+    }
+
+    if (!res.writableEnded && !res.destroyed) {
+      res.end();
+    }
   } catch (error: any) {
+    if (clientAborted || error?.name === "AbortError") {
+      if (!res.writableEnded && !res.destroyed) {
+        res.end();
+      }
+      return;
+    }
     console.error("Erro no stream de vídeo do Google Drive:", error);
     if (!res.headersSent) {
       res.status(500).send("Erro interno ao transmitir vídeo.");
+    } else if (!res.writableEnded && !res.destroyed) {
+      res.end();
     }
   }
 });

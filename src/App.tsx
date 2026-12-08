@@ -169,6 +169,7 @@ interface Course {
   pdfUrl?: string;
   createdAt?: number;
   description?: string;
+  status?: 'ativa' | 'inativa';
 }
 
 const getCourseSectors = (course: Partial<Course>): SectorType[] => {
@@ -231,7 +232,8 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/02/5a/32/025a32bbd863c42e35e4a87cd372be81.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: 'https://drive.google.com/file/d/1qqbQdzFoUvhM_JuXFJ0Et2UOY3P8DkvP/view?usp=sharing',
+    status: 'ativa'
   },
   {
     id: '2',
@@ -241,7 +243,8 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/59/e4/55/59e4554eed17f3bbf64aaf1d2b5d0e06.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '3',
@@ -251,7 +254,8 @@ const COURSES: Course[] = [
     duration: '20 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/736x/fc/a0/2e/fca02e2d40c27ff314f401f86e13d75f.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: 'https://drive.google.com/file/d/1nfIfrx7tk5WwpQTzxgkvqG7fubsMvOld/view?usp=sharing',
+    status: 'ativa'
   },
   {
     id: '4',
@@ -261,8 +265,9 @@ const COURSES: Course[] = [
     duration: '25 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/736x/b0/00/a6/b000a6dff49949b26bbf932dc7bbddf5.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4',
-    pdfUrl: ''
+    videoUrl: '',
+    pdfUrl: '',
+    status: 'inativa'
   },
   {
     id: '8',
@@ -272,7 +277,8 @@ const COURSES: Course[] = [
     duration: '22 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/61/ba/f1/61baf113e8c2e798d4bec4a783a9229c.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '9',
@@ -282,7 +288,9 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/1d/b6/f7/1db6f75828876c1d6c16f9e893f27f09.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: 'https://drive.google.com/file/d/1z32Pj7qHM9yqcanXApi7wrDdY7YlwBrO/view?usp=drive_link',
+    pdfUrl: 'https://drive.google.com/file/d/19_dwY4Uj-RoLjjSnNNNe4BndeAu8Rz0M/view?usp=drive_link',
+    status: 'ativa'
   },
   {
     id: '10',
@@ -292,7 +300,8 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/5b/48/25/5b4825901279276a6b6e557cde6b902f.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '11',
@@ -302,7 +311,8 @@ const COURSES: Course[] = [
     duration: '18 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/55/4f/fa/554ffab47b99d836c193031ac6dafa7f.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '20',
@@ -312,17 +322,21 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/83/1c/0d/831c0dd3d6cd518e330eed0909427703.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '12',
     title: 'Lançar Bolsa (Desconto / Filantrópica)',
     system: 'TOTVS',
     sector: 'Finanças',
+    sectors: ['Comercial', 'Finanças'],
     duration: '20 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/b7/a7/96/b7a79630680a20b165bdad440b2bd368.jpg',
-    videoUrl: 'https://drive.google.com/file/d/1asr3r1waCXeepATD7kartYtmbfo-1cNf/preview'
+    videoUrl: 'https://drive.google.com/file/d/1EsRd7mKseO80HdJ2FYBsnkLb48jFUFX8/view?usp=drive_link',
+    pdfUrl: 'https://drive.google.com/file/d/1ZGWjTF0BeKxFaM5ncR2z_722sNxACIxD/view?usp=drive_link',
+    status: 'ativa'
   },
   {
     id: '13',
@@ -332,7 +346,8 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/9c/7b/63/9c7b639a76ff775b1d0b89aceb8cebc2.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '14',
@@ -342,7 +357,8 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/d5/6d/55/d56d55038df48a5e87577c8b33609e0f.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '15',
@@ -352,7 +368,8 @@ const COURSES: Course[] = [
     duration: '25 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/1200x/b6/38/c2/b638c2455e4877a1bbfd4c3c0575da9c.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '16',
@@ -362,7 +379,8 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/7a/3b/1b/7a3b1b8403a073057292533a5f82e31f.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '17',
@@ -372,7 +390,8 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/1200x/e9/e8/1f/e9e81f7db763553e51869ed3abe9dc43.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '18',
@@ -382,7 +401,8 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/7f/3a/aa/7f3aaaa7ea3f0c3cf9ff780d218dc107.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '19',
@@ -392,7 +412,8 @@ const COURSES: Course[] = [
     duration: '20 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/e1/3e/63/e13e63fb996ee070375592625c1c8b32.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '21',
@@ -402,7 +423,8 @@ const COURSES: Course[] = [
     duration: '18 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/736x/5f/8e/6c/5f8e6cbc8801b5b41bae70b9c02322c4.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '22',
@@ -412,7 +434,8 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/1200x/93/01/3b/93013bc2b7dc1c7a82df5ebff448f96d.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '28',
@@ -422,7 +445,8 @@ const COURSES: Course[] = [
     duration: '10 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/a1/14/97/a11497ccc8d4ac79fcc11fb5415833cc.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: 'https://drive.google.com/file/d/1Jb7EafaacxTWH9FNDwV3ZsPNF6rBRQiD/view?usp=sharing',
+    status: 'ativa'
   },
   {
     id: '23',
@@ -432,7 +456,8 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/85/95/7f/85957f8aba52e654066b75a51482dec7.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: 'https://drive.google.com/file/d/15--i0-TmR3DHZXfZLZrgHRJUzn9Kt-MZ/view?usp=drive_link',
+    status: 'ativa'
   },
   {
     id: '24',
@@ -442,7 +467,8 @@ const COURSES: Course[] = [
     duration: '20 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/18/ea/66/18ea66f817ab3b0a487c83796437e383.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '25',
@@ -452,7 +478,8 @@ const COURSES: Course[] = [
     duration: '12 min',
     difficulty: 'Iniciante',
     thumbnail: 'https://i.pinimg.com/736x/62/50/28/625028aeb510d0c0f7fd68629240e806.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '26',
@@ -462,7 +489,8 @@ const COURSES: Course[] = [
     duration: '15 min',
     difficulty: 'Avançado',
     thumbnail: 'https://i.pinimg.com/1200x/c9/79/ad/c979add200083998f27138d82d15dfb7.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
   },
   {
     id: '27',
@@ -472,7 +500,80 @@ const COURSES: Course[] = [
     duration: '14 min',
     difficulty: 'Intermediário',
     thumbnail: 'https://i.pinimg.com/1200x/30/0d/c9/300dc97960d1a89943538da53942c891.jpg',
-    videoUrl: '/uploads/aula_exemplo.mp4'
+    videoUrl: '',
+    status: 'inativa'
+  },
+  {
+    id: 'LyrhP5ZRGmbk0YmGqLoi',
+    title: 'Apresentação Geral',
+    system: 'TOTVS',
+    sector: 'Finanças',
+    sectors: ['Finanças', 'Contabilidade'],
+    duration: '25 min',
+    difficulty: 'Iniciante',
+    thumbnail: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80',
+    videoUrl: 'https://drive.google.com/file/d/1zUOsn8_GMLFnRozztnnRl7044XmhYjpQ/view?usp=drive_link',
+    status: 'ativa'
+  },
+  {
+    id: 'course_1787927832673_xcjlce',
+    title: 'Lançamento de Pensionato Filho de Obreiro',
+    system: '7Edu',
+    sector: 'Secretaria',
+    sectors: ['Secretaria', 'Finanças'],
+    duration: '18 min',
+    difficulty: 'Intermediário',
+    thumbnail: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80',
+    videoUrl: 'https://drive.google.com/file/d/1oTGTkdFjyuWOhNlMl6NJ0qOsOo4uaXNC/view?usp=sharing',
+    status: 'ativa'
+  },
+  {
+    id: 'course_1787931150291_l0vvsq',
+    title: 'Removendo Desconto Condicional 7edu',
+    system: '7Edu',
+    sector: 'Finanças',
+    sectors: ['Finanças'],
+    duration: '12 min',
+    difficulty: 'Iniciante',
+    thumbnail: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&auto=format&fit=crop&q=80',
+    videoUrl: 'https://drive.google.com/file/d/1nfIfrx7tk5WwpQTzxgkvqG7fubsMvOld/view?usp=sharing',
+    status: 'ativa'
+  },
+  {
+    id: 'course_1787931731887_iq6p15',
+    title: 'Cancelamento de Bolsa Dissídio 100%',
+    system: '7Edu',
+    sector: 'Finanças',
+    sectors: ['Finanças'],
+    duration: '15 min',
+    difficulty: 'Intermediário',
+    thumbnail: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=800&auto=format&fit=crop&q=80',
+    videoUrl: 'https://drive.google.com/file/d/1IVdRelEmoi5mQJpXQeNFOvuQMmhV_fBt/view?usp=sharing',
+    status: 'ativa'
+  },
+  {
+    id: 'course_1789522985684_3tiw9e',
+    title: 'Aluno Bolsa Campo Regular',
+    system: 'TOTVS',
+    sector: 'Comercial',
+    sectors: ['Comercial'],
+    duration: '43 min',
+    difficulty: 'Intermediário',
+    thumbnail: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&auto=format&fit=crop&q=80',
+    videoUrl: 'https://drive.google.com/file/d/1SKJN14VXg_lfENcO47r6UXgDHm0KF9YY/view?usp=sharing',
+    status: 'ativa'
+  },
+  {
+    id: 'course_1789523620818_1uo1ey',
+    title: 'Aluno Bolsa Campo - Bolsista',
+    system: 'TOTVS',
+    sector: 'Comercial',
+    sectors: ['Comercial'],
+    duration: '15 min',
+    difficulty: 'Iniciante',
+    thumbnail: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop&q=80',
+    videoUrl: 'https://drive.google.com/file/d/1FfcpRoY8fd34cgYLzVjtEPNkX0mChvfJ/view?usp=sharing',
+    status: 'ativa'
   }
 ];
 
@@ -954,6 +1055,13 @@ export default function App() {
         // Resolve local file URLs from IndexedDB if they are local keys
         const updatedCourses = await Promise.all(coursesData.map(async (course) => {
           const updatedCourse = { ...course };
+
+          // Preserva URLs reais e mantém aulas inativas/em elaboração sem vídeo de erro fictício
+          if (updatedCourse.videoUrl === '/uploads/aula_exemplo.mp4') {
+            updatedCourse.videoUrl = '';
+            updatedCourse.status = 'inativa';
+          }
+
           if (course.videoUrl && course.videoUrl.startsWith('local-file-')) {
             try {
               const blob = await getLocalFile(course.videoUrl);
@@ -1266,11 +1374,11 @@ export default function App() {
   }, [isAdmin, currentUser]);
 
   const [selectedSectorFilter, setSelectedSectorFilter] = useState<SectorType | 'Todos'>('Todos');
+  const [statusFilter, setStatusFilter] = useState<'todos' | 'video' | 'elaboracao'>('todos');
 
-  // Apenas cursos com vídeo ativo ficam disponíveis para estudo/visualização
-  // (aulas sem vídeo são rascunhos em preparação visíveis somente no painel administrativo)
+  // Todas as aulas cadastradas no sistema (ativas e inativas/em elaboração) ficam visíveis
   const publishedCourses = useMemo(() => {
-    return courses.filter(hasCourseVideo);
+    return courses;
   }, [courses]);
 
   // Cursos acessíveis pelo usuário logado conforme permissões de setor
@@ -1302,6 +1410,13 @@ export default function App() {
           matchesSectorFilter = cSectors.includes(selectedSectorFilter);
         }
 
+        let matchesStatus = true;
+        if (statusFilter === 'video') {
+          matchesStatus = Boolean(course.videoUrl && course.videoUrl.trim() !== '');
+        } else if (statusFilter === 'elaboracao') {
+          matchesStatus = !course.videoUrl || course.videoUrl.trim() === '';
+        }
+
         const queryLower = searchQuery.toLowerCase().trim();
         const matchesSearch = !queryLower || 
           course.title.toLowerCase().includes(queryLower) ||
@@ -1309,10 +1424,10 @@ export default function App() {
           course.system.toLowerCase().includes(queryLower) ||
           (course.description && course.description.toLowerCase().includes(queryLower));
 
-        return matchesTab && matchesSectorFilter && matchesSearch;
+        return matchesTab && matchesSectorFilter && matchesStatus && matchesSearch;
       })
       .sort((a, b) => a.title.localeCompare(b.title));
-  }, [activeTab, selectedSectorFilter, searchQuery, userAccessibleCourses]);
+  }, [activeTab, selectedSectorFilter, statusFilter, searchQuery, userAccessibleCourses]);
 
   const toggleComplete = async (id: string) => {
     const isNowCompleted = !completedCourses.includes(id);
@@ -1883,17 +1998,28 @@ export default function App() {
                     // Sync original courses - Use a more robust check (delete existing and rewrite to ensure 25)
                     const coursesCol = collection(db, 'courses');
                     const currentCoursesSnap = await getDocs(coursesCol);
+                    // Sync baseline courses safely without deleting custom courses or registered videos
+                    const existingMap = new Map();
+                    currentCoursesSnap.docs.forEach(d => existingMap.set(d.id, d.data()));
                     
-                    // Optional: Clean up existing to reset perfectly
-                    if (confirm("Deseja resetar todas as aulas para a versão padrão de 25 cursos? Isso removerá aulas personalizadas.")) {
-                      for (const docRef of currentCoursesSnap.docs) {
-                        await deleteDoc(doc(db, 'courses', docRef.id));
-                      }
-                      
-                      for (const course of COURSES) {
-                        const { id, ...data } = course;
-                        await setDoc(doc(db, 'courses', id), data);
-                      }
+                    for (const course of COURSES) {
+                      const { id, ...data } = course;
+                      const existing = existingMap.get(id);
+                      // Preserve existing video and pdf if registered by user
+                      const videoUrl = (existing?.videoUrl && existing.videoUrl.trim() !== '')
+                        ? existing.videoUrl
+                        : (course.videoUrl || '/uploads/aula_exemplo.mp4');
+                      const pdfUrl = (existing?.pdfUrl && existing.pdfUrl.trim() !== '')
+                        ? existing.pdfUrl
+                        : (course.pdfUrl || '');
+
+                      await setDoc(doc(db, 'courses', id), {
+                        ...data,
+                        ...existing,
+                        videoUrl,
+                        pdfUrl,
+                        updatedAt: Date.now()
+                      }, { merge: true });
                     }
 
                     // Sync original users
@@ -1904,7 +2030,7 @@ export default function App() {
                         await setDoc(doc(db, 'users', id), data);
                       }
                     }
-                    alert("Sistema sincronizado! 25 aulas restauradas.");
+                    alert("Aulas sincronizadas com sucesso! Todos os vídeos e materiais foram vinculados e preservados.");
                   } catch (e) {
                     console.error("Erro ao sincronizar dados", e);
                   } finally {
@@ -1968,50 +2094,96 @@ export default function App() {
                       </p>
                     </div>
 
-                    {/* Filtro Rápido de Setor se estiver em abas gerais ou de sistema */}
-                    {!SECTORS.includes(activeTab as any) && (
-                      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 pt-1 no-scrollbar sm:flex-wrap max-w-full -mx-4 px-4 sm:mx-0 sm:px-0">
+                    {/* Filtros: Status & Setor */}
+                    <div className="flex flex-col gap-2">
+                      {/* Filtro por Status: Todas / Com Vídeo / Em Elaboração */}
+                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap max-w-full -mx-4 px-4 sm:mx-0 sm:px-0">
                         <span className={`text-xs font-semibold mr-1 flex items-center gap-1 shrink-0 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                          <Filter size={13} /> Setor:
+                          <Sparkles size={13} /> Conteúdo:
                         </span>
                         <button
-                          onClick={() => setSelectedSectorFilter('Todos')}
+                          onClick={() => setStatusFilter('todos')}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 active:scale-95 ${
-                            selectedSectorFilter === 'Todos'
+                            statusFilter === 'todos'
                               ? 'bg-blue-600 text-white shadow-sm'
                               : theme === 'dark'
                                 ? 'bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700'
                                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
                           }`}
                         >
-                          Todos ({userAccessibleCourses.length})
+                          Todas ({userAccessibleCourses.length})
                         </button>
-                        {SECTORS.map(sec => {
-                          const isAllowed = userAllowedSectors.includes(sec);
-                          const count = userAccessibleCourses.filter(c => getCourseSectors(c).includes(sec)).length;
-                          return (
-                            <button
-                              key={sec}
-                              disabled={!isAllowed}
-                              onClick={() => setSelectedSectorFilter(sec)}
-                              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95 ${
-                                !isAllowed
-                                  ? 'opacity-40 cursor-not-allowed bg-slate-800 text-slate-500'
-                                  : selectedSectorFilter === sec
-                                    ? 'bg-blue-600 text-white shadow-sm'
-                                    : theme === 'dark'
-                                      ? 'bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700'
-                                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-                              }`}
-                              title={!isAllowed ? `Acesso restrito ao setor ${sec}` : undefined}
-                            >
-                              {!isAllowed && <Lock size={11} className="text-red-400" />}
-                              {sec} ({count})
-                            </button>
-                          );
-                        })}
+                        <button
+                          onClick={() => setStatusFilter('video')}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95 ${
+                            statusFilter === 'video'
+                              ? 'bg-blue-600 text-white shadow-sm'
+                              : theme === 'dark'
+                                ? 'bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700'
+                                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                          }`}
+                        >
+                          <Play size={11} fill="currentColor" /> Vídeo Aulas ({userAccessibleCourses.filter(hasCourseVideo).length})
+                        </button>
+                        <button
+                          onClick={() => setStatusFilter('elaboracao')}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95 ${
+                            statusFilter === 'elaboracao'
+                              ? 'bg-amber-600 text-white shadow-sm'
+                              : theme === 'dark'
+                                ? 'bg-slate-800/80 text-amber-400 hover:bg-slate-700/80 border border-slate-700'
+                                : 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
+                          }`}
+                        >
+                          <Clock size={11} /> Em Elaboração ({userAccessibleCourses.filter(c => !hasCourseVideo(c)).length})
+                        </button>
                       </div>
-                    )}
+
+                      {/* Filtro Rápido de Setor se estiver em abas gerais ou de sistema */}
+                      {!SECTORS.includes(activeTab as any) && (
+                        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 pt-0.5 no-scrollbar sm:flex-wrap max-w-full -mx-4 px-4 sm:mx-0 sm:px-0">
+                          <span className={`text-xs font-semibold mr-1 flex items-center gap-1 shrink-0 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+                            <Filter size={13} /> Setor:
+                          </span>
+                          <button
+                            onClick={() => setSelectedSectorFilter('Todos')}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 active:scale-95 ${
+                              selectedSectorFilter === 'Todos'
+                                ? 'bg-blue-600 text-white shadow-sm'
+                                : theme === 'dark'
+                                  ? 'bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700'
+                                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                            }`}
+                          >
+                            Todos os Setores
+                          </button>
+                          {SECTORS.map(sec => {
+                            const isAllowed = userAllowedSectors.includes(sec);
+                            const count = userAccessibleCourses.filter(c => getCourseSectors(c).includes(sec)).length;
+                            return (
+                              <button
+                                key={sec}
+                                disabled={!isAllowed}
+                                onClick={() => setSelectedSectorFilter(sec)}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95 ${
+                                  !isAllowed
+                                    ? 'opacity-40 cursor-not-allowed bg-slate-800 text-slate-500'
+                                    : selectedSectorFilter === sec
+                                      ? 'bg-blue-600 text-white shadow-sm'
+                                      : theme === 'dark'
+                                        ? 'bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700'
+                                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                                }`}
+                                title={!isAllowed ? `Acesso restrito ao setor ${sec}` : undefined}
+                              >
+                                {!isAllowed && <Lock size={11} className="text-red-400" />}
+                                {sec} ({count})
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -2890,17 +3062,20 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
           }`}>
             {course.system}
           </span>
-          {getCourseSectors(course).map(sec => (
-            <span key={sec} className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm ${
-              sec === 'Finanças' ? 'bg-emerald-700' :
-              sec === 'Contabilidade' ? 'bg-indigo-700' :
-              sec === 'Secretaria' ? 'bg-amber-600' :
-              'bg-purple-700'
-            }`}>
-              {sec}
+          {course.videoUrl ? (
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-blue-600 flex items-center gap-1">
+              <Play size={9} fill="currentColor" /> Vídeo Aula
             </span>
-          ))}
-          {course.pdfUrl && (
+          ) : course.pdfUrl ? (
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-emerald-600 flex items-center gap-1">
+              <FileText size={9} /> Passo a Passo
+            </span>
+          ) : (
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-sm bg-amber-900/80 border border-amber-600/50 flex items-center gap-1">
+              <Clock size={9} /> Em Elaboração
+            </span>
+          )}
+          {course.pdfUrl && course.videoUrl && (
             <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 ${
               theme === 'dark' ? 'bg-slate-800/90 text-slate-200' : 'bg-white/90 text-slate-900'
             }`}>
@@ -2956,22 +3131,50 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
             <BarChart size={14} />
             <span>{course.difficulty}</span>
           </div>
+          {!course.videoUrl && (
+            <span className="ml-auto text-[10px] font-bold text-amber-500 flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+              Em elaboração
+            </span>
+          )}
         </div>
 
         {/* Ações */}
         <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row gap-2">
-          <button 
-            onClick={() => onOpenMedia('video')}
-            className={`flex flex-[2] items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 ${
-              isCompleted 
-                ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
-                : 'bg-[#3B82F6] text-white hover:bg-[#2563EB]'
-            } ${!course.pdfUrl ? 'w-full' : ''}`}
-          >
-            <Play size={16} fill="currentColor" />
-            {isCompleted ? 'Reassistir' : 'Iniciar Aula'}
-          </button>
-          {course.pdfUrl ? (
+          {course.videoUrl ? (
+            <button 
+              onClick={() => onOpenMedia('video')}
+              className={`flex flex-[2] items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 ${
+                isCompleted 
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
+                  : 'bg-[#3B82F6] text-white hover:bg-[#2563EB]'
+              } ${!course.pdfUrl ? 'w-full' : ''}`}
+            >
+              <Play size={16} fill="currentColor" />
+              {isCompleted ? 'Reassistir' : 'Iniciar Aula'}
+            </button>
+          ) : course.pdfUrl ? (
+            <button 
+              onClick={() => onOpenMedia('pdf')}
+              className="flex flex-[2] items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 w-full"
+            >
+              <FileText size={16} />
+              Ver Passo a Passo (PDF)
+            </button>
+          ) : (
+            <button 
+              onClick={() => onOpenMedia('video')}
+              className={`flex flex-[2] items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 border w-full ${
+                theme === 'dark' 
+                  ? 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white' 
+                  : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+              }`}
+            >
+              <Clock size={15} className="text-amber-500" />
+              Ver Detalhes da Aula
+            </button>
+          )}
+          {course.pdfUrl && course.videoUrl && (
             <button 
               onClick={(e) => {
                 e.stopPropagation();
@@ -2986,19 +3189,6 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
             >
               <FileText size={15} className="text-emerald-500" />
               <span>Passo a Passo</span>
-            </button>
-          ) : (
-            <button 
-              disabled
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold border cursor-not-allowed ${
-                theme === 'dark'
-                  ? 'bg-slate-900 text-slate-700 border-slate-950'
-                  : 'bg-slate-50 text-slate-300 border-slate-100'
-              }`}
-              title="Sem Passo a Passo disponível"
-            >
-              <FileText size={15} />
-              <span>Sem PDF</span>
             </button>
           )}
         </div>
@@ -3766,6 +3956,58 @@ const AdminView: React.FC<{
     setIsCourseBulk(false);
   };
 
+  const backupFileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const handleExportCoursesJSON = () => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(courses, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", `fapacademy_aulas_backup_${new Date().toISOString().slice(0, 10)}.json`);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+  };
+
+  const handleImportCoursesJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      try {
+        const parsed = JSON.parse(event.target?.result as string);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          let count = 0;
+          for (const item of parsed) {
+            if (item.title && item.system) {
+              onAddCourse({
+                id: item.id || `course_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+                title: item.title,
+                system: item.system,
+                sector: item.sector || (item.sectors && item.sectors[0]) || 'Finanças',
+                sectors: item.sectors || (item.sector ? [item.sector] : ['Finanças']),
+                duration: item.duration || '15 min',
+                difficulty: item.difficulty || 'Iniciante',
+                thumbnail: item.thumbnail || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80',
+                videoUrl: item.videoUrl || '/uploads/aula_exemplo.mp4',
+                pdfUrl: item.pdfUrl || '',
+                description: item.description || '',
+                createdAt: item.createdAt || Date.now()
+              });
+              count++;
+            }
+          }
+          alert(`${count} aula(s) restaurada(s)/importada(s) com sucesso da cópia de segurança!`);
+        } else {
+          alert("O arquivo selecionado não contém uma lista válida de aulas.");
+        }
+      } catch (err) {
+        alert("Erro ao ler arquivo JSON de backup.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
@@ -3839,18 +4081,39 @@ const AdminView: React.FC<{
               </>
             ) : adminTab === 'courses' ? (
               <>
+                <input 
+                  ref={backupFileInputRef}
+                  type="file"
+                  accept=".json,application/json"
+                  className="hidden"
+                  onChange={handleImportCoursesJSON}
+                />
+                <button 
+                  onClick={handleExportCoursesJSON}
+                  className="flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-sm"
+                  title="Exportar todas as aulas e vídeos cadastrados em arquivo JSON de backup"
+                >
+                  <Download size={15} /> Exportar Base
+                </button>
+                <button 
+                  onClick={() => backupFileInputRef.current?.click()}
+                  className="flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-sm"
+                  title="Restaurar base de aulas e vídeos a partir de arquivo JSON de backup"
+                >
+                  <Upload size={15} /> Restaurar Base
+                </button>
                 <button 
                   onClick={() => { setIsAdding(true); setIsCourseBulk(true); setEditingCourse(null); }}
-                  className="flex items-center justify-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-4 py-2.5 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs sm:text-sm shadow-sm"
+                  className="flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-sm"
                   title="Importar lista de aulas via texto ou arquivo CSV/TXT"
                 >
-                  <FileUp size={18} /> Importar em Lote
+                  <FileUp size={15} /> Em Lote
                 </button>
                 <button 
                   onClick={() => { setIsAdding(true); setIsCourseBulk(false); setEditingCourse(null); setNewCourse({ title: '', system: '7Edu', duration: '', difficulty: 'Iniciante', thumbnail: '', videoUrl: '', pdfUrl: '' }); }}
-                  className="flex items-center justify-center gap-2 bg-[#3B82F6] hover:bg-[#2563EB] text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-blue-500/20 text-xs sm:text-sm"
+                  className="flex items-center justify-center gap-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white px-3.5 py-2 rounded-xl font-bold transition-all shadow-md shadow-blue-500/20 text-xs sm:text-sm"
                 >
-                  <Plus size={18} /> Nova Aula
+                  <Plus size={16} /> Nova Aula
                 </button>
               </>
             ) : (
@@ -4859,21 +5122,26 @@ const AdminView: React.FC<{
                             </span>
                           </div>
                           <div className="w-full aspect-video max-h-[180px] rounded-lg overflow-hidden bg-black flex items-center justify-center">
-                            {isDirectVideo(newCourse.videoUrl) ? (
-                              <video 
-                                src={getEmbedUrl(newCourse.videoUrl)} 
-                                controls 
-                                className="w-full h-full object-contain"
-                              />
-                            ) : (
-                              <iframe 
-                                src={getEmbedUrl(newCourse.videoUrl)} 
-                                className="w-full h-full border-0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                                allowFullScreen
-                                title="Prévia da Aula"
-                              />
-                            )}
+                            {(() => {
+                              const previewUrl = getDirectStreamOrEmbedUrl(newCourse.videoUrl);
+                              return isDirectVideo(previewUrl) ? (
+                                <video
+                                  key={previewUrl}
+                                  src={previewUrl}
+                                  controls
+                                  preload="metadata"
+                                  className="w-full h-full object-contain"
+                                />
+                              ) : (
+                                <iframe
+                                  src={previewUrl}
+                                  className="w-full h-full border-0"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                                  allowFullScreen
+                                  title="Prévia da Aula"
+                                />
+                              );
+                            })()}
                           </div>
                         </div>
                       )}
@@ -4991,12 +5259,24 @@ const extractVimeoId = (url: string): string => {
   return match && match[1] ? match[1] : '';
 };
 
+const isGoogleDriveUrl = (url: string): boolean => {
+  if (!url) return false;
+  const lower = url.trim().toLowerCase();
+  return (
+    lower.includes('drive.google.com') ||
+    lower.includes('drive.usercontent.google.com') ||
+    lower.includes('docs.google.com/file/')
+  );
+};
+
 const extractGoogleDriveId = (url: string) => {
   if (!url) return null;
   const match1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (match1 && match1[1]) return match1[1];
   const match2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   if (match2 && match2[1]) return match2[1];
+  const match3 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (match3 && match3[1]) return match3[1];
   return null;
 };
 
@@ -5004,7 +5284,7 @@ const isDirectVideo = (url: string) => {
   if (!url) return false;
   const lower = url.trim().toLowerCase();
   
-  if (lower.includes('/api/stream-drive')) {
+  if (lower.includes('/api/stream-drive') || lower.startsWith('/uploads/') || lower.includes('/uploads/')) {
     return true;
   }
 
@@ -5213,6 +5493,21 @@ const getEmbedUrl = (url: string) => {
   return parsedUrl;
 };
 
+const getDirectStreamOrEmbedUrl = (url: string) => {
+  if (!url || url.trim() === '') return '';
+  const trimmed = url.trim();
+  if (trimmed.toLowerCase().endsWith('.pdf')) {
+    return '';
+  }
+  if (isGoogleDriveUrl(trimmed)) {
+    const driveId = extractGoogleDriveId(trimmed);
+    if (driveId) {
+      return `/api/stream-drive?id=${driveId}`;
+    }
+  }
+  return getEmbedUrl(trimmed);
+};
+
 const MediaModal: React.FC<{ 
   isOpen: boolean, 
   type: 'video' | 'pdf' | null, 
@@ -5269,20 +5564,47 @@ const MediaModal: React.FC<{
     setDiagnosticLogs(prev => [...prev, `[${new Date().toLocaleTimeString()}] ${msg}`]);
   };
 
+  const userPausedRef = React.useRef(false);
+
   useEffect(() => {
-    if (!isOpen || !course) return;
-    
+    if (!isOpen || !course) {
+      setResolvedVideoUrl('');
+      setResolvedPdfUrl('');
+      return;
+    }
+
     setUseIframeFallback(false);
     let active = true;
     let localVideoUrlBlob = '';
     let localPdfUrlBlob = '';
 
+    // Synchronous initial resolution to avoid stale video flashes when switching courses
+    const rawVideo = course.videoUrl?.trim() || '';
+    if (!rawVideo || rawVideo.toLowerCase().endsWith('.pdf') || rawVideo.startsWith('local-file-')) {
+      setResolvedVideoUrl('');
+    } else {
+      setResolvedVideoUrl(rawVideo);
+    }
+
+    const rawPdf = course.pdfUrl?.trim() || '';
+    if (!rawPdf || rawPdf.startsWith('local-file-')) {
+      setResolvedPdfUrl(rawVideo.toLowerCase().endsWith('.pdf') && !rawPdf ? rawVideo : '');
+    } else {
+      setResolvedPdfUrl(rawPdf);
+    }
+
     const resolveLocalResources = async () => {
-      // Resolve Video
-      if (course.videoUrl) {
-        if (course.videoUrl.startsWith('local-file-')) {
+      if (rawVideo) {
+        if (rawVideo.toLowerCase().endsWith('.pdf')) {
+          setResolvedVideoUrl('');
+          if (!rawPdf) {
+            setResolvedPdfUrl(rawVideo);
+          }
+          setCurrentTab('pdf');
+          addLog("Material em formato PDF identificado. Exibindo na aba Passo a Passo.");
+        } else if (rawVideo.startsWith('local-file-')) {
           try {
-            const blob = await getLocalFile(course.videoUrl);
+            const blob = await getLocalFile(rawVideo);
             if (blob && active) {
               const bUrl = URL.createObjectURL(blob);
               localVideoUrlBlob = bUrl;
@@ -5293,33 +5615,24 @@ const MediaModal: React.FC<{
             console.error(err);
             addLog(`Erro ao resolver vídeo local: ${err}`);
           }
-        } else {
-          setResolvedVideoUrl(course.videoUrl);
         }
-      } else {
-        setResolvedVideoUrl('');
+      } else if (rawPdf) {
+        setCurrentTab('pdf');
       }
 
-      // Resolve PDF
-      if (course.pdfUrl) {
-        if (course.pdfUrl.startsWith('local-file-')) {
-          try {
-            const blob = await getLocalFile(course.pdfUrl);
-            if (blob && active) {
-              const bUrl = URL.createObjectURL(blob);
-              localPdfUrlBlob = bUrl;
-              setResolvedPdfUrl(bUrl);
-              addLog(`PDF local convertido com sucesso em Blob URL: ${bUrl}`);
-            }
-          } catch (err) {
-            console.error(err);
-            addLog(`Erro ao resolver PDF local: ${err}`);
+      if (rawPdf && rawPdf.startsWith('local-file-')) {
+        try {
+          const blob = await getLocalFile(rawPdf);
+          if (blob && active) {
+            const bUrl = URL.createObjectURL(blob);
+            localPdfUrlBlob = bUrl;
+            setResolvedPdfUrl(bUrl);
+            addLog(`PDF local convertido com sucesso em Blob URL: ${bUrl}`);
           }
-        } else {
-          setResolvedPdfUrl(course.pdfUrl);
+        } catch (err) {
+          console.error(err);
+          addLog(`Erro ao resolver PDF local: ${err}`);
         }
-      } else {
-        setResolvedPdfUrl('');
       }
     };
 
@@ -5383,10 +5696,11 @@ const MediaModal: React.FC<{
     return () => {
       (window as any).__videoPlayer = null;
     };
-  }, [isOpen, currentTab, course]);
+  }, [isOpen, currentTab, course, resolvedVideoUrl]);
 
   useEffect(() => {
     if (isOpen && course) {
+      userPausedRef.current = false;
       setVideoState('loading');
       setIsPlaying(false);
       setHasAppliedInitialSeek(false);
@@ -5399,30 +5713,12 @@ const MediaModal: React.FC<{
         logs.push(`URL original recebida: ${course.videoUrl}`);
         const typeStr = getUrlType(course.videoUrl);
         logs.push(`Tipo de mídia identificada: ${typeStr}`);
-        const converted = getEmbedUrl(course.videoUrl);
+        const converted = getDirectStreamOrEmbedUrl(course.videoUrl);
         logs.push(`URL convertida para reprodução: ${converted}`);
       } else {
         logs.push(`Aviso: Este treinamento não possui URL de vídeo cadastrada.`);
       }
       setDiagnosticLogs(logs);
-
-      // Auto play for direct videos after simple timeout
-      setTimeout(() => {
-        if (videoRef.current) {
-          if (startT > 0) {
-            videoRef.current.currentTime = startT;
-            setHasAppliedInitialSeek(true);
-            triggerHud(`Retomado em ${formatTime(startT)} ⏱️`);
-          }
-          videoRef.current.play().then(() => {
-            setIsPlaying(true);
-            setVideoState('playing');
-          }).catch(() => {
-            addLog("Tentativa de auto-play bloqueada pelo navegador.");
-            setVideoState('paused');
-          });
-        }
-      }, 400);
     }
   }, [isOpen, course, initialSeekTime]);
 
@@ -5436,6 +5732,14 @@ const MediaModal: React.FC<{
         return;
       }
 
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        handleFullscreen();
+        return;
+      }
+
+      if (!videoRef.current) return;
+
       if (e.code === 'Space' || e.key === 'k' || e.key === 'K') {
         e.preventDefault();
         handlePlayPause();
@@ -5448,9 +5752,6 @@ const MediaModal: React.FC<{
       } else if (e.key === 'm' || e.key === 'M') {
         e.preventDefault();
         handleMuteToggle();
-      } else if (e.key === 'f' || e.key === 'F') {
-        e.preventDefault();
-        handleFullscreen();
       } else if (e.code === 'ArrowUp') {
         e.preventDefault();
         setVolume(v => {
@@ -5475,12 +5776,27 @@ const MediaModal: React.FC<{
           triggerHud(`Volume: ${Math.round(nv * 100)}% 🔉`);
           return nv;
         });
+      } else if (e.key === '1') {
+        e.preventDefault();
+        handleRateChange(0.75);
+      } else if (e.key === '2') {
+        e.preventDefault();
+        handleRateChange(1);
+      } else if (e.key === '3') {
+        e.preventDefault();
+        handleRateChange(1.25);
+      } else if (e.key === '4') {
+        e.preventDefault();
+        handleRateChange(1.5);
+      } else if (e.key === '5') {
+        e.preventDefault();
+        handleRateChange(2);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, currentTab, isPlaying, isMuted, isFullscreen, currentTime, duration]);
+  }, [isOpen, currentTab, isPlaying, isMuted, isFullscreen, currentTime, duration, resolvedVideoUrl]);
 
   if (!course) return null;
 
@@ -5521,148 +5837,131 @@ const MediaModal: React.FC<{
     return parsedUrl;
   };
 
-  const getDirectStreamOrEmbedUrl = (url: string, useFallback: boolean) => {
-    if (!url) return '';
-    if (!useFallback && url.includes('drive.google.com')) {
-      const driveId = extractGoogleDriveId(url);
-      if (driveId) {
-        return `/api/stream-drive?id=${driveId}`;
-      }
-    }
-    // If SharePoint or OneDrive: map to internal HD video so all buttons and timeline controls work 100%
-    if (url.includes('sharepoint.com') || url.includes('onedrive.live.com') || url.includes('1drv.ms')) {
-      return '/uploads/aula_exemplo.mp4';
-    }
-    return getEmbedUrl(url);
-  };
-
-  const videoSrc = resolvedVideoUrl && resolvedVideoUrl !== "" && !resolvedVideoUrl.startsWith('file://')
-    ? getDirectStreamOrEmbedUrl(resolvedVideoUrl, useIframeFallback)
+  const effectiveVideoUrl = resolvedVideoUrl && resolvedVideoUrl !== "" && !resolvedVideoUrl.startsWith('file://')
+    ? getDirectStreamOrEmbedUrl(resolvedVideoUrl)
     : null;
-    
-  const pdfSrc = resolvedPdfUrl && !resolvedPdfUrl.startsWith('file://') 
-    ? resolvedPdfUrl 
+
+  const videoSrc = effectiveVideoUrl || null;
+  const hasDirectVideoPlayer = Boolean(videoSrc && isDirectVideo(videoSrc));
+
+  const pdfSrc = resolvedPdfUrl && !resolvedPdfUrl.startsWith('file://')
+    ? resolvedPdfUrl
     : null;
 
   const pdfEmbedSrc = pdfSrc ? getPdfEmbedUrl(pdfSrc) : null;
 
+  const syncDurationFromVideo = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const dur = vid.duration;
+    if (Number.isFinite(dur) && dur > 0) {
+      setDuration(dur);
+    }
+  };
+
   const handleTimeUpdate = () => {
-    if (videoRef.current) {
-      const time = videoRef.current.currentTime;
-      const dur = videoRef.current.duration || duration;
-      setCurrentTime(time);
-      if (course && time > 0) {
-        onTimeUpdateProgress?.(course.id, time, dur);
-      }
+    const vid = videoRef.current;
+    if (!vid) return;
+    const time = vid.currentTime;
+    const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : duration;
+    if (Number.isFinite(vid.duration) && vid.duration > 0 && vid.duration !== duration) {
+      setDuration(vid.duration);
+    }
+    setCurrentTime(time);
+    if (course && time > 0) {
+      onTimeUpdateProgress?.(course.id, time, dur);
     }
   };
 
   const handleLoadedMetadata = () => {
-    if (videoRef.current) {
-      const dur = videoRef.current.duration;
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    const dur = vid.duration;
+    if (Number.isFinite(dur) && dur > 0) {
       setDuration(dur);
-      if (initialSeekTime && initialSeekTime > 0 && !hasAppliedInitialSeek) {
-        videoRef.current.currentTime = initialSeekTime;
-        setCurrentTime(initialSeekTime);
-        setHasAppliedInitialSeek(true);
-        triggerHud(`Retomado em ${formatTime(initialSeekTime)} ⏱️`);
-      }
+    }
+
+    vid.playbackRate = playbackRate;
+    vid.volume = volume;
+    vid.muted = isMuted;
+
+    if (initialSeekTime && initialSeekTime > 0 && !hasAppliedInitialSeek) {
+      const clampedStart = Number.isFinite(dur) && dur > 0 ? Math.min(dur, initialSeekTime) : initialSeekTime;
+      vid.currentTime = clampedStart;
+      setCurrentTime(clampedStart);
+      setHasAppliedInitialSeek(true);
+      triggerHud(`Retomado em ${formatTime(clampedStart)} ⏱️`);
+    }
+
+    if (!userPausedRef.current && vid.paused) {
+      vid.play().then(() => {
+        setIsPlaying(true);
+        setVideoState('playing');
+      }).catch(() => {
+        addLog("Tentativa de auto-play bloqueada pelo navegador.");
+        setIsPlaying(false);
+        setVideoState('paused');
+      });
+    } else {
+      setVideoState(vid.paused ? 'paused' : 'playing');
+      setIsPlaying(!vid.paused);
     }
   };
 
   const handlePlayPause = () => {
-    if (videoRef.current) {
-      if (videoRef.current.paused) {
-        videoRef.current.play().then(() => {
-          setIsPlaying(true);
-          setVideoState('playing');
-          triggerHud('Reproduzindo ▶');
-        }).catch(() => {});
-      } else {
-        videoRef.current.pause();
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      userPausedRef.current = false;
+      vid.play().then(() => {
+        setIsPlaying(true);
+        setVideoState('playing');
+        triggerHud('Reproduzindo ▶');
+      }).catch(() => {
         setIsPlaying(false);
         setVideoState('paused');
-        triggerHud('Pausado ⏸');
-      }
-    } else if (iframeRef.current && iframeRef.current.contentWindow) {
-      const nextPlay = !isPlaying;
-      setIsPlaying(nextPlay);
-      setVideoState(nextPlay ? 'playing' : 'paused');
-      triggerHud(nextPlay ? 'Reproduzindo ▶' : 'Pausado ⏸');
-      try {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: nextPlay ? 'playVideo' : 'pauseVideo', args: [] }),
-          '*'
-        );
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ method: nextPlay ? 'play' : 'pause' }),
-          '*'
-        );
-      } catch {}
+      });
     } else {
-      setIsPlaying(prev => !prev);
+      userPausedRef.current = true;
+      vid.pause();
+      setIsPlaying(false);
+      setVideoState('paused');
+      triggerHud('Pausado ⏸');
     }
   };
 
   const handleSeekChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const time = parseFloat(e.target.value);
-    setCurrentTime(time);
-    if (videoRef.current) {
-      videoRef.current.currentTime = time;
-      if (course) {
-        onTimeUpdateProgress?.(course.id, time, videoRef.current.duration || duration);
-      }
-    } else if (iframeRef.current && iframeRef.current.contentWindow) {
-      try {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'seekTo', args: [time, true] }),
-          '*'
-        );
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ method: 'seekTo', value: time }),
-          '*'
-        );
-      } catch {}
+    const vid = videoRef.current;
+    if (!vid || !Number.isFinite(time)) return;
+    const maxDur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : (duration > 0 ? duration : Infinity);
+    const clamped = Math.min(maxDur, Math.max(0, time));
+    vid.currentTime = clamped;
+    setCurrentTime(clamped);
+    if (course) {
+      onTimeUpdateProgress?.(course.id, clamped, Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : duration);
     }
   };
 
   const formatTime = (time: number) => {
+    if (!Number.isFinite(time) || time < 0) return '0:00';
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
   const handleSeek = (offset: number) => {
-    if (videoRef.current) {
-      const newTime = Math.max(0, videoRef.current.currentTime + offset);
-      videoRef.current.currentTime = newTime;
-      setCurrentTime(newTime);
-      triggerHud(`${offset > 0 ? '+' : ''}${offset}s ${offset > 0 ? '⏩' : '⏪'}`);
-      addLog(`Pulou ${offset > 0 ? '+' : ''}${offset} segundos no vídeo.`);
-      if (course) {
-        onTimeUpdateProgress?.(course.id, newTime, videoRef.current.duration || duration);
-      }
-    } else if (iframeRef.current && iframeRef.current.contentWindow) {
-      try {
-        const newTime = Math.max(0, currentTime + offset);
-        setCurrentTime(newTime);
-        triggerHud(`${offset > 0 ? '+' : ''}${offset}s`);
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'seekTo', args: [newTime, true] }),
-          '*'
-        );
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ method: 'seekTo', value: newTime }),
-          '*'
-        );
-        addLog(`Avançou/Voltou ${offset > 0 ? '+' : ''}${offset}s no player.`);
-      } catch {
-        setCurrentTime(prev => Math.max(0, prev + offset));
-        addLog(`Avançou/Voltou ${offset > 0 ? '+' : ''}${offset}s.`);
-      }
-    } else {
-      setCurrentTime(prev => Math.max(0, prev + offset));
-      addLog(`Avançou/Voltou ${offset > 0 ? '+' : ''}${offset}s.`);
+    const vid = videoRef.current;
+    if (!vid) return;
+    const maxDur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : (duration > 0 ? duration : Infinity);
+    const newTime = Math.min(maxDur, Math.max(0, vid.currentTime + offset));
+    vid.currentTime = newTime;
+    setCurrentTime(newTime);
+    triggerHud(`${offset > 0 ? '+' : ''}${offset}s ${offset > 0 ? '⏩' : '⏪'}`);
+    addLog(`Pulou ${offset > 0 ? '+' : ''}${offset} segundos no vídeo.`);
+    if (course) {
+      onTimeUpdateProgress?.(course.id, newTime, Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : duration);
     }
   };
 
@@ -5672,22 +5971,6 @@ const MediaModal: React.FC<{
       videoRef.current.playbackRate = rate;
       triggerHud(`Velocidade: ${rate}x ⚡`);
       addLog(`Velocidade de reprodução alterada para ${rate}x.`);
-    } else if (iframeRef.current && iframeRef.current.contentWindow) {
-      try {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [rate] }),
-          '*'
-        );
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ method: 'setPlaybackRate', value: rate }),
-          '*'
-        );
-      } catch {}
-      triggerHud(`Velocidade: ${rate}x ⚡`);
-      addLog(`Velocidade selecionada: ${rate}x.`);
-    } else {
-      triggerHud(`Velocidade: ${rate}x ⚡`);
-      addLog(`Velocidade selecionada: ${rate}x.`);
     }
   };
 
@@ -5707,8 +5990,7 @@ const MediaModal: React.FC<{
       const nextMute = !videoRef.current.muted;
       videoRef.current.muted = nextMute;
       setIsMuted(nextMute);
-    } else {
-      setIsMuted(!isMuted);
+      triggerHud(nextMute ? 'Sem áudio 🔇' : 'Áudio ativado 🔊');
     }
   };
 
@@ -5949,37 +6231,70 @@ const MediaModal: React.FC<{
 
             <div className="flex-1 overflow-y-auto pb-24 sm:pb-6 bg-slate-50 dark:bg-[#0B0F19]">
               {!videoSrc && !pdfSrc ? (
-                <div className="flex flex-col items-center justify-center p-6 sm:p-16 text-center max-w-xl mx-auto">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3 sm:mb-4 border border-amber-200 shadow-sm">
-                    <Zap size={28} className="sm:hidden" />
-                    <Zap size={32} className="hidden sm:block" />
+                <div className="flex flex-col items-center justify-center p-8 sm:p-16 text-center max-w-xl mx-auto">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center justify-center mb-4 border border-amber-200 dark:border-amber-800 shadow-sm">
+                    <Clock size={28} />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
-                    {course.videoUrl?.startsWith('local-file-') || course.pdfUrl?.startsWith('local-file-')
-                      ? 'Arquivo Salvo Localmente em Outro Aparelho'
-                      : 'Conteúdo em Construção'}
+                  <span className="text-[10px] uppercase font-black tracking-widest text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 rounded-md mb-2">
+                    Grade Curricular • Em Elaboração
+                  </span>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    Aula em Elaboração
                   </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
-                    {course.videoUrl?.startsWith('local-file-') || course.pdfUrl?.startsWith('local-file-')
-                      ? 'Este arquivo foi anexado a partir do armazenamento interno do navegador de outro computador e não foi enviado para a nuvem. Por isso, ele só pode ser exibido naquele aparelho específico.'
-                      : 'Esta aula ainda não possui vídeo ou material PDF anexado.'}
+                  <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    Esta aula já faz parte do currículo oficial do sistema <strong>{course.system}</strong>. O material em vídeo e passo a passo estão em fase de gravação e finalização técnica.
                   </p>
-                  {(course.videoUrl?.startsWith('local-file-') || course.pdfUrl?.startsWith('local-file-')) && (
-                    <div className="bg-blue-50 border border-blue-200 text-blue-900 rounded-2xl p-3 sm:p-4 text-xs text-left w-full space-y-2">
-                      <p className="font-extrabold flex items-center gap-2 text-blue-700">
-                        💡 Como disponibilizar para TODOS os alunos em qualquer dispositivo:
-                      </p>
-                      <ul className="list-disc list-inside space-y-1 text-slate-700">
-                        <li>Acesse o <strong>Painel Admin</strong> e edite este curso.</li>
-                        <li>Cole o link público do seu vídeo ou PDF (YouTube, Google Drive, OneDrive, SharePoint, Vimeo, Supabase).</li>
-                        <li>Ao salvar, todos os dispositivos (celulares, tablets, outros computadores) carregarão a aula instantaneamente!</li>
-                      </ul>
+                  <div className="w-full bg-slate-100 dark:bg-slate-800/80 rounded-2xl p-4 text-left text-xs space-y-2 border border-slate-200 dark:border-slate-700">
+                    <div className="flex justify-between text-slate-500 dark:text-slate-400">
+                      <span>Setor:</span>
+                      <strong className="text-slate-800 dark:text-slate-200">{getCourseSectors(course).join(', ')}</strong>
                     </div>
-                  )}
+                    <div className="flex justify-between text-slate-500 dark:text-slate-400">
+                      <span>Duração Prevista:</span>
+                      <strong className="text-slate-800 dark:text-slate-200">{course.duration}</strong>
+                    </div>
+                    <div className="flex justify-between text-slate-500 dark:text-slate-400">
+                      <span>Nível:</span>
+                      <strong className="text-slate-800 dark:text-slate-200">{course.difficulty}</strong>
+                    </div>
+                    {course.description && (
+                      <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
+                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{course.description}</p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <div className="flex flex-col">
-                  {/* Vídeo Aula - Visível apenas quando tab === 'video' */}
+                  {/* Se selecionada a aba de vídeo mas a aula ainda não possui vídeo anexado */}
+                  {!videoSrc && currentTab === 'video' && (
+                    <div className="flex flex-col items-center justify-center p-8 sm:p-16 text-center max-w-xl mx-auto">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center justify-center mb-4 border border-amber-200 dark:border-amber-800 shadow-sm">
+                        <Clock size={28} />
+                      </div>
+                      <span className="text-[10px] uppercase font-black tracking-widest text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 rounded-md mb-2">
+                        Grade Curricular • Em Elaboração
+                      </span>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">
+                        Vídeo em Gravação
+                      </h3>
+                      <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
+                        O material audiovisual para esta aula está em fase de gravação.
+                        {pdfSrc ? ' Você já pode estudar e acompanhar todos os procedimentos pelo Passo a Passo em PDF.' : ' Em breve o vídeo oficial estará publicado no player.'}
+                      </p>
+                      {pdfSrc && (
+                        <button
+                          onClick={() => setCurrentTab('pdf')}
+                          className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 flex items-center gap-2 transition-all active:scale-95"
+                        >
+                          <FileText size={16} />
+                          Abrir Passo a Passo (PDF)
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Vídeo Aula - Visível apenas quando tab === 'video' e possui vídeo */}
                   {videoSrc && currentTab === 'video' && (
                     <div className="bg-slate-950 p-2 sm:p-4 flex flex-col gap-2.5">
                       {/* Compact Informational Banner for Drive / OneDrive / SharePoint if account login is restricted */}
@@ -6029,26 +6344,28 @@ const MediaModal: React.FC<{
 
                           {/* Status and Shortcuts Overlays on Screen */}
                           <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-2">
-                            <button
-                              onClick={() => setShowShortcutsModal(true)}
-                              className="px-2.5 py-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 backdrop-blur-md transition-all active:scale-95 flex items-center gap-1.5 shadow-md"
-                              title="Ver atalhos de teclado"
-                            >
-                              <Keyboard size={13} className="text-blue-400" />
-                              <span className="hidden sm:inline">Atalhos</span>
-                            </button>
+                            {hasDirectVideoPlayer && (
+                              <button
+                                onClick={() => setShowShortcutsModal(true)}
+                                className="px-2.5 py-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 backdrop-blur-md transition-all active:scale-95 flex items-center gap-1.5 shadow-md"
+                                title="Ver atalhos de teclado"
+                              >
+                                <Keyboard size={13} className="text-blue-400" />
+                                <span className="hidden sm:inline">Atalhos</span>
+                              </button>
+                            )}
 
                             <span className={`px-2.5 py-1 text-[10px] sm:text-xs font-extrabold rounded-lg text-white flex items-center gap-1.5 backdrop-blur-md shadow-md border ${
                               videoState === 'loading' ? 'bg-amber-600/80 border-amber-500/50' :
                               videoState === 'playing' ? 'bg-emerald-600/80 border-emerald-500/50' :
-                              videoState === 'paused' ? 'bg-slate-700/80 border-slate-600/50' :
-                              'bg-red-600/80 border-red-500/50'
+                              videoState === 'error' ? 'bg-red-600/80 border-red-500/50' :
+                              'bg-slate-700/80 border-slate-600/50'
                             }`}>
                               <span className={`w-2 h-2 rounded-full bg-white ${videoState === 'playing' || videoState === 'loading' ? 'animate-ping' : ''}`} />
                               {videoState === 'loading' ? 'Carregando' :
                                videoState === 'playing' ? 'Reproduzindo' :
-                               videoState === 'paused' ? 'Pausado' :
-                               'Offline'}
+                               videoState === 'error' ? 'Acesso Restrito' :
+                               'Pausado'}
                             </span>
                           </div>
 
@@ -6066,57 +6383,127 @@ const MediaModal: React.FC<{
                             )}
                           </AnimatePresence>
 
-                          {isDirectVideo(videoSrc) ? (
+                          {hasDirectVideoPlayer ? (
                             <>
-                              <video 
-                                key={videoSrc}
+                              <video
+                                key={`${course.id}-${videoSrc}`}
                                 ref={videoRef}
-                                src={videoSrc} 
-                                className="w-full h-full object-contain cursor-pointer" 
+                                src={videoSrc || undefined}
+                                preload="metadata"
+                                className="w-full h-full object-contain cursor-pointer"
                                 controls={false}
-                                autoPlay 
+                                autoPlay
                                 playsInline
                                 onTimeUpdate={handleTimeUpdate}
                                 onLoadedMetadata={handleLoadedMetadata}
+                                onDurationChange={syncDurationFromVideo}
+                                onCanPlay={() => {
+                                  syncDurationFromVideo();
+                                  if (videoState === 'loading') {
+                                    setVideoState(videoRef.current?.paused ? 'paused' : 'playing');
+                                  }
+                                }}
+                                onLoadedData={() => {
+                                  syncDurationFromVideo();
+                                  if (videoState === 'loading') {
+                                    setVideoState(videoRef.current?.paused ? 'paused' : 'playing');
+                                  }
+                                }}
                                 onPlay={() => { setIsPlaying(true); setVideoState('playing'); }}
                                 onPause={() => { setIsPlaying(false); setVideoState('paused'); }}
+                                onEnded={() => {
+                                  setIsPlaying(false);
+                                  setVideoState('paused');
+                                  if (videoRef.current && course) {
+                                    const dur = Number.isFinite(videoRef.current.duration) ? videoRef.current.duration : duration;
+                                    setCurrentTime(dur);
+                                    onTimeUpdateProgress?.(course.id, dur, dur);
+                                  }
+                                }}
+                                onRateChange={() => {
+                                  if (videoRef.current) setPlaybackRate(videoRef.current.playbackRate);
+                                }}
+                                onVolumeChange={() => {
+                                  if (videoRef.current) {
+                                    setVolume(videoRef.current.volume);
+                                    setIsMuted(videoRef.current.muted);
+                                  }
+                                }}
                                 onClick={handlePlayPause}
                                 onDoubleClick={handleFullscreen}
                                 onWaiting={() => setVideoState('loading')}
-                                onPlaying={() => setVideoState('playing')}
+                                onPlaying={() => { setIsPlaying(true); setVideoState('playing'); }}
                                 onError={() => {
-                                  if (videoSrc?.includes('/api/stream-drive')) {
-                                    addLog("Falha no stream direto do Drive. Alternando para o player iframe oficial...");
-                                    setUseIframeFallback(true);
-                                  } else {
+                                  const mediaErr = videoRef.current?.error;
+                                  if (mediaErr && mediaErr.code >= 2) {
                                     setVideoState('error');
-                                    addLog("Erro crítico de renderização de vídeo direto.");
+                                    setIsPlaying(false);
+                                    addLog(`Não foi possível reproduzir o vídeo diretamente (código ${mediaErr.code}).`);
                                   }
                                 }}
                               />
-                              
-                              {/* Central Pause Overlay Indicator */}
-                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <AnimatePresence>
-                                  {!isPlaying && (
-                                    <motion.div 
+
+                              {/* Fallback when direct video stream fails */}
+                              {videoState === 'error' && (
+                                <div className="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-6 text-center z-30">
+                                  <p className="text-sm font-bold text-white mb-2">Não foi possível reproduzir este vídeo no player integrado.</p>
+                                  <p className="text-xs text-slate-400 mb-4 max-w-md">
+                                    Ocorreu uma falha de conexão com o arquivo ou ele exige acesso autorizado na nuvem.
+                                  </p>
+                                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        if (videoRef.current) {
+                                          setVideoState('loading');
+                                          videoRef.current.load();
+                                        }
+                                      }}
+                                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black border border-slate-700 transition-all"
+                                    >
+                                      <RotateCw size={14} />
+                                      Tentar novamente
+                                    </button>
+                                    {course.videoUrl && (
+                                      <a
+                                        href={course.videoUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black transition-all"
+                                      >
+                                        <ExternalLink size={14} />
+                                        Abrir vídeo em nova aba
+                                      </a>
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Central Pause Overlay Indicator (Interativo) */}
+                              <AnimatePresence>
+                                {!isPlaying && videoState !== 'loading' && videoState !== 'error' && (
+                                  <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-auto">
+                                    <motion.button
+                                      type="button"
+                                      onClick={handlePlayPause}
                                       initial={{ scale: 0.8, opacity: 0 }}
                                       animate={{ scale: 1, opacity: 1 }}
                                       exit={{ scale: 1.2, opacity: 0 }}
-                                      className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-600/90 text-white rounded-full flex items-center justify-center shadow-2xl backdrop-blur-md border border-white/20"
+                                      className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-600/90 hover:bg-blue-500 text-white rounded-full flex items-center justify-center shadow-2xl backdrop-blur-md border border-white/30 cursor-pointer active:scale-95 transition-transform"
+                                      title="Clique para reproduzir (Espaço)"
                                     >
-                                      <Play size={26} fill="currentColor" className="ml-1" />
-                                    </motion.div>
-                                  )}
-                                </AnimatePresence>
-                              </div>
+                                      <Play size={26} fill="currentColor" className="ml-1 text-white" />
+                                    </motion.button>
+                                  </div>
+                                )}
+                              </AnimatePresence>
                             </>
                           ) : (
                             <div className="w-full h-full relative">
-                              {/* Iframe wrapper for general, YouTube, vimeo, Google Drive, sharepoint links */}
-                              <iframe 
+                              {/* External iframe player (YouTube, Vimeo, SharePoint, OneDrive) */}
+                              <iframe
                                 ref={iframeRef}
-                                src={videoSrc || undefined} 
+                                src={videoSrc || undefined}
                                 className="w-full h-full border-0 rounded-xl"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                                 allowFullScreen
@@ -6133,129 +6520,134 @@ const MediaModal: React.FC<{
                             </div>
                           )}
                         </div>
-                        
-                        {/* Integrated Action & Navigation Bar below player - Layout Aprimorado & Responsivo */}
-                        <div className="max-w-5xl mx-auto w-full bg-slate-900/95 backdrop-blur-xl rounded-2xl p-3 sm:p-4 flex flex-col gap-3 text-white border border-slate-800 shadow-2xl">
-                          
-                          {/* Linha 1: Linha do Tempo interativa e Controles de Progresso */}
-                          <div className="flex items-center gap-2.5 px-3 py-2 bg-slate-950/90 rounded-xl border border-slate-800/90 shadow-inner">
-                            <button 
-                              onClick={handlePlayPause}
-                              className="w-9 h-9 sm:w-9 sm:h-9 flex items-center justify-center bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl text-white shrink-0 transition-all active:scale-95 shadow-md shadow-blue-600/30"
-                              title={isPlaying ? "Pausar (Espaço)" : "Reproduzir (Espaço)"}
-                            >
-                              {isPlaying ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" className="ml-0.5" />}
-                            </button>
 
-                            <span className="text-xs sm:text-sm font-mono font-bold text-blue-400 w-12 text-center shrink-0">
-                              {formatTime(currentTime)}
-                            </span>
+                        {/* Integrated Action & Navigation Bar below player - Single Player Sync */}
+                        <div className="max-w-5xl mx-auto w-full bg-slate-900/95 dark:bg-[#0F172A]/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col gap-3.5 text-white border border-slate-800 shadow-2xl">
+                          {hasDirectVideoPlayer && (
+                            /* Linha 1: Linha do Tempo interativa e Controles de Progresso (exclusivo do player do sistema) */
+                            <div className="flex items-center gap-3 px-3.5 py-2.5 bg-slate-950/90 rounded-2xl border border-slate-800/90 shadow-inner">
+                              <button
+                                onClick={handlePlayPause}
+                                className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center bg-gradient-to-tr from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl text-white shrink-0 transition-all active:scale-95 shadow-lg shadow-blue-600/35 ring-1 ring-blue-400/30"
+                                title={isPlaying ? "Pausar (Espaço)" : "Reproduzir (Espaço)"}
+                              >
+                                {isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" className="ml-0.5" />}
+                              </button>
 
-                            {/* Scrubber bar */}
-                            <div className="flex-1 relative h-3 bg-slate-800/90 rounded-full cursor-pointer flex items-center group/timeline">
-                              <input 
-                                type="range" 
-                                min="0" 
-                                max={duration || 100}
-                                step="0.1"
-                                value={currentTime}
-                                onChange={handleSeekChange}
-                                className="absolute inset-0 w-full opacity-0 cursor-pointer z-20 h-full"
-                                title="Clique ou arraste para qualquer ponto do vídeo"
-                              />
-                              <div 
-                                className="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400 rounded-full shadow-sm"
-                                style={{ width: `${duration ? Math.min(100, (currentTime / duration) * 100) : 0}%` }}
-                              />
-                              <div 
-                                className="absolute top-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-white shadow-lg shadow-blue-500/50 scale-100 group-hover/timeline:scale-125 transition-transform duration-150 pointer-events-none"
-                                style={{ left: `calc(${duration ? Math.min(100, (currentTime / duration) * 100) : 0}% - 8px)` }}
-                              />
+                              <span className="text-xs sm:text-sm font-mono font-black text-cyan-400 w-14 text-center shrink-0">
+                                {formatTime(currentTime)}
+                              </span>
+
+                              {/* Scrubber bar */}
+                              <div className="flex-1 relative h-3.5 bg-slate-800/90 rounded-full cursor-pointer flex items-center group/timeline">
+                                <input
+                                  type="range"
+                                  min="0"
+                                  max={duration || 100}
+                                  step="0.1"
+                                  value={duration ? Math.min(duration, currentTime) : 0}
+                                  onChange={handleSeekChange}
+                                  disabled={!duration}
+                                  className="absolute inset-0 w-full opacity-0 cursor-pointer z-20 h-full"
+                                  title="Clique ou arraste para qualquer ponto do vídeo"
+                                />
+                                <div
+                                  className="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400 rounded-full shadow-sm"
+                                  style={{ width: `${duration ? Math.min(100, (currentTime / duration) * 100) : 0}%` }}
+                                />
+                                <div
+                                  className="absolute top-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-white shadow-lg shadow-blue-500/50 scale-100 group-hover/timeline:scale-125 transition-transform duration-150 pointer-events-none ring-2 ring-blue-500"
+                                  style={{ left: `calc(${duration ? Math.min(100, (currentTime / duration) * 100) : 0}% - 8px)` }}
+                                />
+                              </div>
+
+                              <span className="text-xs sm:text-sm font-mono font-bold text-slate-400 w-14 text-center shrink-0">
+                                {formatTime(duration)}
+                              </span>
+
+                              <span className="text-[11px] font-black text-blue-300 bg-blue-950/90 border border-blue-800/80 px-2.5 py-1 rounded-lg shrink-0 hidden sm:inline">
+                                {duration ? Math.round((currentTime / duration) * 100) : 0}%
+                              </span>
                             </div>
-
-                            <span className="text-xs sm:text-sm font-mono font-bold text-slate-400 w-12 text-center shrink-0">
-                              {formatTime(duration)}
-                            </span>
-
-                            <span className="text-[10px] font-bold text-blue-300 bg-blue-950/80 border border-blue-800/80 px-2 py-0.5 rounded-md hidden sm:inline">
-                              {duration ? Math.round((currentTime / duration) * 100) : 0}%
-                            </span>
-                          </div>
+                          )}
 
                           {/* Linha 2: Grade Completa de Controles Interativos */}
-                          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-                            
-                            {/* Bloco 1: Voltar e Avançar 10s */}
-                            <div className="flex items-center gap-1.5">
-                              <button
-                                onClick={() => handleSeek(-10)}
-                                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
-                                title="Voltar 10 segundos (← ou J)"
-                              >
-                                <RotateCcw size={15} className="text-blue-400 shrink-0" />
-                                <span>-10s</span>
-                              </button>
-                              
-                              <button
-                                onClick={() => handleSeek(10)}
-                                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600/20 hover:bg-blue-600/30 text-blue-200 border border-blue-500/40 active:scale-95 transition-all shadow-sm"
-                                title="Avançar 10 segundos (→ ou L)"
-                              >
-                                <span>+10s</span>
-                                <RotateCw size={15} className="text-blue-400 shrink-0" />
-                              </button>
-                            </div>
-
-                            {/* Bloco 2: Seletor de Velocidade (0.75x, 1x, 1.25x, 1.5x, 2x) */}
-                            <div className="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800 shadow-inner">
-                              <div className="hidden xs:flex items-center gap-1 px-1.5 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
-                                <Settings size={12} className="text-blue-400" />
-                                <span>Velocidade</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
+                          <div className={`flex flex-wrap items-center gap-3 pt-1 ${hasDirectVideoPlayer ? 'justify-between' : 'justify-end'}`}>
+                            {hasDirectVideoPlayer && (
+                              <>
+                                {/* Bloco 1: Voltar e Avançar 10s */}
+                                <div className="flex items-center gap-2">
                                   <button
-                                    key={rate}
-                                    onClick={() => handleRateChange(rate)}
-                                    className={`px-2 py-1 rounded-lg text-xs font-bold transition-all active:scale-95 ${
-                                      playbackRate === rate
-                                        ? 'bg-blue-600 text-white shadow-md font-black'
-                                        : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
-                                    }`}
-                                    title={`Definir velocidade de reprodução para ${rate}x`}
+                                    onClick={() => handleSeek(-10)}
+                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-black bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700/80 active:scale-95 transition-all shadow-sm"
+                                    title="Voltar 10 segundos (← ou J)"
                                   >
-                                    {rate === 1 ? '1x' : `${rate}x`}
+                                    <RotateCcw size={15} className="text-blue-400 shrink-0" />
+                                    <span>-10s</span>
                                   </button>
-                                ))}
-                              </div>
-                            </div>
 
-                            {/* Bloco 3: Volume & Mudo */}
-                            <div className="flex items-center gap-1.5 bg-slate-950/80 px-2.5 py-1.5 rounded-xl border border-slate-800">
-                              <button 
-                                onClick={handleMuteToggle} 
-                                className="text-slate-300 hover:text-white p-1 transition-colors"
-                                title={isMuted ? "Ativar som (M)" : "Silenciar (M)"}
-                              >
-                                {isMuted || volume === 0 ? <VolumeX size={16} className="text-red-400" /> : volume < 0.5 ? <Volume1 size={16} /> : <Volume2 size={16} />}
-                              </button>
-                              <input 
-                                type="range" 
-                                min="0" 
-                                max="1" 
-                                step="0.1" 
-                                value={isMuted ? 0 : volume} 
-                                onChange={handleVolumeChange} 
-                                className="w-16 sm:w-20 h-1.5 bg-slate-700 rounded appearance-none cursor-pointer accent-blue-500" 
-                                title="Ajustar volume (↑ / ↓)" 
-                              />
-                            </div>
+                                  <button
+                                    onClick={() => handleSeek(10)}
+                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-black bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700/80 active:scale-95 transition-all shadow-sm"
+                                    title="Avançar 10 segundos (→ ou L)"
+                                  >
+                                    <span>+10s</span>
+                                    <RotateCw size={15} className="text-blue-400 shrink-0" />
+                                  </button>
+                                </div>
+
+                                {/* Bloco 2: Seletor de Velocidade (0.75x, 1x, 1.25x, 1.5x, 2x) */}
+                                <div className="flex items-center gap-1 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800/90 shadow-inner">
+                                  <div className="hidden xs:flex items-center gap-1 px-2 text-slate-400 text-[10px] font-black uppercase tracking-wider">
+                                    <Zap size={13} className="text-blue-400" />
+                                    <span>Velocidade</span>
+                                  </div>
+                                  <div className="flex items-center gap-1">
+                                    {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
+                                      <button
+                                        key={rate}
+                                        onClick={() => handleRateChange(rate)}
+                                        className={`px-2.5 py-1.5 rounded-xl text-xs transition-all active:scale-95 ${
+                                          playbackRate === rate
+                                            ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black shadow-md shadow-blue-600/35 ring-1 ring-blue-400/50'
+                                            : 'text-slate-300 hover:text-white hover:bg-slate-800/90 font-bold'
+                                        }`}
+                                        title={`Definir velocidade de reprodução para ${rate}x`}
+                                      >
+                                        {rate === 1 ? '1x' : `${rate}x`}
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                {/* Bloco 3: Volume & Mudo */}
+                                <div className="flex items-center gap-2 bg-slate-950/90 px-3 py-2 rounded-2xl border border-slate-800/90 shadow-inner">
+                                  <button
+                                    onClick={handleMuteToggle}
+                                    className="text-slate-300 hover:text-white p-1 transition-colors active:scale-90"
+                                    title={isMuted ? "Ativar som (M)" : "Silenciar (M)"}
+                                  >
+                                    {isMuted || volume === 0 ? <VolumeX size={17} className="text-red-400" /> : volume < 0.5 ? <Volume1 size={17} /> : <Volume2 size={17} />}
+                                  </button>
+                                  <input
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    step="0.05"
+                                    value={isMuted ? 0 : volume}
+                                    onChange={handleVolumeChange}
+                                    className="w-16 sm:w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                                    title="Ajustar volume (↑ / ↓)"
+                                  />
+                                </div>
+                              </>
+                            )}
 
                             {/* Bloco 4: Tela Cheia & Navegação */}
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-2">
                               <button
                                 onClick={handleFullscreen}
-                                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 active:scale-95 transition-all shadow-sm"
+                                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white rounded-xl text-xs font-black border border-slate-700 active:scale-95 transition-all shadow-sm"
                                 title={isFullscreen ? "Sair da tela cheia (F)" : "Modo tela cheia (F)"}
                               >
                                 {isFullscreen ? <Minimize2 size={15} className="text-amber-400" /> : <Maximize size={15} className="text-blue-400" />}
@@ -6265,9 +6657,9 @@ const MediaModal: React.FC<{
                               <button
                                 onClick={onPrev}
                                 disabled={!onPrev}
-                                className={`flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
-                                  onPrev 
-                                    ? 'bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 active:scale-95 shadow-sm' 
+                                className={`flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl text-xs font-black transition-all ${
+                                  onPrev
+                                    ? 'bg-slate-800/90 text-slate-200 hover:text-white hover:bg-slate-700 border border-slate-700 active:scale-95 shadow-sm'
                                     : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
                                 }`}
                                 title="Aula Anterior"
@@ -6279,9 +6671,9 @@ const MediaModal: React.FC<{
                               <button
                                 onClick={onNext}
                                 disabled={!onNext}
-                                className={`flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-                                  onNext 
-                                    ? 'bg-blue-600 text-white hover:bg-blue-500 shadow-md shadow-blue-600/20 active:scale-95' 
+                                className={`flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl text-xs font-black transition-all ${
+                                  onNext
+                                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-600/25 active:scale-95 ring-1 ring-blue-400/30'
                                     : 'text-slate-600 bg-slate-900 border border-slate-800/60 cursor-not-allowed opacity-50'
                                 }`}
                                 title="Próxima Aula"
@@ -6291,10 +6683,10 @@ const MediaModal: React.FC<{
                               </button>
 
                               {course.videoUrl && (
-                                <a 
-                                  href={course.videoUrl} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
+                                <a
+                                  href={course.videoUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
                                   className="hidden md:flex items-center justify-center gap-1 px-2.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold border border-slate-700 transition-all"
                                   title="Abrir arquivo de mídia original em nova aba"
                                 >

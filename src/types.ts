@@ -17,6 +17,7 @@ export interface Course {
   pdfUrl?: string;
   createdAt?: number;
   description?: string;
+  status?: 'ativa' | 'inativa';
 }
 
 export const getCourseSectors = (course: Partial<Course>): SectorType[] => {
