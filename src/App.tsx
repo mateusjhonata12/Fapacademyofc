@@ -121,6 +121,7 @@ import {
 import { db, auth, storage, handleFirestoreError, OperationType } from './lib/firebase';
 import { saveLocalFile, getLocalFile } from './lib/indexedDB';
 import { supabase, isConfigured } from './lib/supabase';
+import { attachDriveMsePlayer, type DriveMseController } from './lib/driveMsePlayer';
 
 const downloadFile = async (url: string, filename: string) => {
   if (!url) return;
@@ -5123,12 +5124,11 @@ const AdminView: React.FC<{
                           </div>
                           <div className="w-full aspect-video max-h-[180px] rounded-lg overflow-hidden bg-black flex items-center justify-center">
                             {(() => {
-                              const previewUrl = getDirectStreamOrEmbedUrl(newCourse.videoUrl);
+                              const previewUrl = getDirectStreamOrEmbedUrl(newCourse.videoUrl, 'proxy');
                               return isDirectVideo(previewUrl) ? (
                                 <video
                                   key={previewUrl}
                                   src={previewUrl}
-                                  crossOrigin={previewUrl.includes('drive.usercontent.google.com') ? 'anonymous' : undefined}
                                   controls
                                   preload="metadata"
                                   className="w-full h-full object-contain"
@@ -5499,7 +5499,7 @@ const getEmbedUrl = (url: string) => {
   return parsedUrl;
 };
 
-const getDirectStreamOrEmbedUrl = (url: string, driveMode: 'cdn' | 'proxy' | 'iframe' = 'cdn') => {
+const getDirectStreamOrEmbedUrl = (url: string, driveMode: 'proxy' | 'mse' | 'iframe' = 'proxy') => {
   if (!url || url.trim() === '') return '';
   const trimmed = url.trim();
   if (trimmed.toLowerCase().endsWith('.pdf')) {
@@ -5508,10 +5508,7 @@ const getDirectStreamOrEmbedUrl = (url: string, driveMode: 'cdn' | 'proxy' | 'if
   if (isGoogleDriveUrl(trimmed)) {
     const driveId = extractGoogleDriveId(trimmed);
     if (driveId) {
-      if (driveMode === 'cdn') {
-        return `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
-      }
-      if (driveMode === 'proxy') {
+      if (driveMode === 'proxy' || driveMode === 'mse') {
         return `/api/stream-drive?id=${driveId}`;
       }
       return `https://drive.google.com/file/d/${driveId}/preview`;
@@ -5560,7 +5557,9 @@ const MediaModal: React.FC<{
   const [hudMessage, setHudMessage] = useState<string | null>(null);
   const [showShortcutsModal, setShowShortcutsModal] = useState(false);
   const [hasAppliedInitialSeek, setHasAppliedInitialSeek] = useState(false);
-  const [driveStreamMode, setDriveStreamMode] = useState<'cdn' | 'proxy' | 'iframe'>('cdn');
+  const [driveStreamMode, setDriveStreamMode] = useState<'proxy' | 'mse' | 'iframe'>('proxy');
+  const mseControllerRef = React.useRef<DriveMseController | null>(null);
+  const mseProbeInFlightRef = React.useRef(false);
 
   const triggerHud = (msg: string) => {
     setHudMessage(msg);
@@ -5583,12 +5582,14 @@ const MediaModal: React.FC<{
     if (!isOpen || !course) {
       setResolvedVideoUrl('');
       setResolvedPdfUrl('');
-      setDriveStreamMode('cdn');
+      setDriveStreamMode('proxy');
+      mseProbeInFlightRef.current = false;
       return;
     }
 
     setUseIframeFallback(false);
-    setDriveStreamMode('cdn');
+    setDriveStreamMode('proxy');
+    mseProbeInFlightRef.current = false;
     let active = true;
     let localVideoUrlBlob = '';
     let localPdfUrlBlob = '';
@@ -5716,7 +5717,8 @@ const MediaModal: React.FC<{
   useEffect(() => {
     if (isOpen && course) {
       userPausedRef.current = false;
-      setDriveStreamMode('cdn');
+      setDriveStreamMode('proxy');
+      mseProbeInFlightRef.current = false;
       setVideoState('loading');
       setIsPlaying(false);
       setHasAppliedInitialSeek(false);
@@ -5729,7 +5731,7 @@ const MediaModal: React.FC<{
         logs.push(`URL original recebida: ${course.videoUrl}`);
         const typeStr = getUrlType(course.videoUrl);
         logs.push(`Tipo de mídia identificada: ${typeStr}`);
-        const converted = getDirectStreamOrEmbedUrl(course.videoUrl, 'cdn');
+        const converted = getDirectStreamOrEmbedUrl(course.videoUrl, 'proxy');
         logs.push(`URL convertida para reprodução: ${converted}`);
       } else {
         logs.push(`Aviso: Este treinamento não possui URL de vídeo cadastrada.`);
@@ -5737,6 +5739,48 @@ const MediaModal: React.FC<{
       setDiagnosticLogs(logs);
     }
   }, [isOpen, course, initialSeekTime]);
+
+  // Attach MP4Box + MediaSource fallback when driveStreamMode === 'mse'
+  useEffect(() => {
+    if (mseControllerRef.current) {
+      mseControllerRef.current.destroy();
+      mseControllerRef.current = null;
+    }
+
+    if (
+      !isOpen ||
+      currentTab !== 'video' ||
+      driveStreamMode !== 'mse' ||
+      !videoRef.current ||
+      !resolvedVideoUrl ||
+      !isGoogleDriveUrl(resolvedVideoUrl)
+    ) {
+      return;
+    }
+
+    const driveProxyUrl = getDirectStreamOrEmbedUrl(resolvedVideoUrl, 'mse');
+    if (!driveProxyUrl || !driveProxyUrl.includes('/api/stream-drive')) {
+      return;
+    }
+
+    addLog('Ativando reprodutor progressivo MSE integrado ao player do sistema.');
+    const controller = attachDriveMsePlayer(videoRef.current, driveProxyUrl, {
+      onLog: addLog,
+      onFatalError: (errMsg) => {
+        addLog(`MSE: ${errMsg}`);
+        setVideoState('error');
+        setIsPlaying(false);
+      },
+    });
+    mseControllerRef.current = controller;
+
+    return () => {
+      controller.destroy();
+      if (mseControllerRef.current === controller) {
+        mseControllerRef.current = null;
+      }
+    };
+  }, [isOpen, currentTab, driveStreamMode, resolvedVideoUrl, course?.id]);
 
   // Keyboard Shortcuts Listener for Video Controls
   useEffect(() => {
@@ -6402,10 +6446,9 @@ const MediaModal: React.FC<{
                           {hasDirectVideoPlayer ? (
                             <>
                               <video
-                                key={`${course.id}-${videoSrc}`}
+                                key={`${course.id}-${videoSrc}-${driveStreamMode === 'mse' ? 'mse' : 'direct'}`}
                                 ref={videoRef}
-                                src={videoSrc || undefined}
-                                crossOrigin={videoSrc?.includes('drive.usercontent.google.com') ? 'anonymous' : undefined}
+                                src={driveStreamMode === 'mse' ? undefined : (videoSrc || undefined)}
                                 preload="metadata"
                                 className="w-full h-full object-contain cursor-pointer"
                                 controls={false}
@@ -6453,19 +6496,35 @@ const MediaModal: React.FC<{
                                 onError={() => {
                                   const mediaErr = videoRef.current?.error;
                                   if (mediaErr && mediaErr.code >= 2) {
-                                    if (isGoogleDriveUrl(resolvedVideoUrl)) {
-                                      if (driveStreamMode === 'cdn') {
-                                        addLog("Alternando stream direto do Drive para rota de contingência do servidor.");
-                                        setVideoState('loading');
-                                        setDriveStreamMode('proxy');
-                                        return;
-                                      }
-                                      if (driveStreamMode === 'proxy') {
-                                        addLog("Alternando para janela incorporada autorizada do Google Drive.");
-                                        setVideoState('loading');
-                                        setDriveStreamMode('iframe');
-                                        return;
-                                      }
+                                    if (isGoogleDriveUrl(resolvedVideoUrl) && driveStreamMode === 'proxy' && videoSrc && !mseProbeInFlightRef.current) {
+                                      mseProbeInFlightRef.current = true;
+                                      setVideoState('loading');
+                                      addLog("Verificando stream direto para alternar para reprodução MSE no player do sistema.");
+                                      fetch(videoSrc, {
+                                        method: 'GET',
+                                        credentials: 'same-origin',
+                                        headers: { Range: 'bytes=0-1023' },
+                                      })
+                                        .then((probeResp) => {
+                                          const ct = (probeResp.headers.get('content-type') || '').toLowerCase();
+                                          probeResp.body?.cancel().catch(() => {});
+                                          if ((probeResp.ok || probeResp.status === 206) && !ct.includes('text/html') && !ct.includes('pdf')) {
+                                            setDriveStreamMode('mse');
+                                            return;
+                                          }
+                                          setVideoState('error');
+                                          setIsPlaying(false);
+                                          addLog(`Arquivo inacessível para stream direto (HTTP ${probeResp.status}).`);
+                                        })
+                                        .catch(() => {
+                                          setVideoState('error');
+                                          setIsPlaying(false);
+                                          addLog('Falha de rede ao verificar stream do vídeo.');
+                                        })
+                                        .finally(() => {
+                                          mseProbeInFlightRef.current = false;
+                                        });
+                                      return;
                                     }
                                     setVideoState('error');
                                     setIsPlaying(false);
@@ -6485,7 +6544,8 @@ const MediaModal: React.FC<{
                                     <button
                                       type="button"
                                       onClick={() => {
-                                        setDriveStreamMode('cdn');
+                                        mseProbeInFlightRef.current = false;
+                                        setDriveStreamMode('proxy');
                                         setVideoState('loading');
                                         if (videoRef.current) {
                                           videoRef.current.load();

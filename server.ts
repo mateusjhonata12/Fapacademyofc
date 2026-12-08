@@ -159,11 +159,29 @@ const buildCappedRangeHeader = (rangeHeader: string | undefined): string => {
 app.get("/api/stream-drive", async (req, res) => {
   const upstreamController = new AbortController();
   let clientAborted = false;
+  let activeReader: ReadableStreamDefaultReader<Uint8Array> | null = null;
 
+  const cleanupUpstream = () => {
+    clientAborted = true;
+    if (activeReader) {
+      activeReader.cancel().catch(() => {});
+      activeReader = null;
+    }
+    try {
+      if (!upstreamController.signal.aborted) {
+        upstreamController.abort();
+      }
+    } catch {
+      // ignore abort errors
+    }
+  };
+
+  // Prevent unhandled EPIPE / ECONNRESET / Premature close crashes when browser aborts Range probes
+  req.on("error", cleanupUpstream);
+  res.on("error", cleanupUpstream);
   res.on("close", () => {
     if (!res.writableFinished) {
-      clientAborted = true;
-      upstreamController.abort();
+      cleanupUpstream();
     }
   });
 
@@ -180,6 +198,7 @@ app.get("/api/stream-drive", async (req, res) => {
     if (match2 && match2[1]) fileId = match2[1];
 
     const driveUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
+    const fallbackUrl = `https://drive.google.com/uc?export=download&id=${fileId}&confirm=t`;
     const isHead = req.method === "HEAD";
     const upstreamRange = isHead
       ? "bytes=0-0"
@@ -190,24 +209,53 @@ app.get("/api/stream-drive", async (req, res) => {
       "Range": upstreamRange,
     };
 
-    let response = await fetch(driveUrl, {
-      headers: clientHeaders,
-      redirect: "follow",
-      signal: upstreamController.signal,
-    });
+    const fetchDriveWithRetry = async (url: string): Promise<Response> => {
+      let lastErr: any = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (clientAborted) {
+          throw new DOMException("Client aborted", "AbortError");
+        }
+        try {
+          const resp = await fetch(url, {
+            headers: clientHeaders,
+            redirect: "follow",
+            signal: upstreamController.signal,
+          });
+          if (resp.status >= 500 || resp.status === 429) {
+            await resp.body?.cancel().catch(() => {});
+            if (attempt === 0 && !clientAborted) {
+              await new Promise((r) => setTimeout(r, 200));
+              continue;
+            }
+          }
+          return resp;
+        } catch (err: any) {
+          lastErr = err;
+          if (clientAborted || err?.name === "AbortError" || attempt === 1) {
+            throw err;
+          }
+          await new Promise((r) => setTimeout(r, 200));
+        }
+      }
+      throw lastErr || new Error("Falha ao buscar vídeo do Google Drive.");
+    };
+
+    let response = await fetchDriveWithRetry(driveUrl);
 
     // Fallback to uc?export=download&confirm=t if needed
     if (!response.ok && response.status !== 206) {
-      const fallbackUrl = `https://drive.google.com/uc?export=download&id=${fileId}&confirm=t`;
-      response = await fetch(fallbackUrl, {
-        headers: clientHeaders,
-        redirect: "follow",
-        signal: upstreamController.signal,
-      });
+      await response.body?.cancel().catch(() => {});
+      response = await fetchDriveWithRetry(fallbackUrl);
+    }
+
+    if (clientAborted || res.destroyed || res.writableEnded) {
+      await response.body?.cancel().catch(() => {});
+      return;
     }
 
     if (!response.ok && response.status !== 206) {
       console.warn(`[StreamDrive] Falha ao obter vídeo (${fileId}): status ${response.status}`);
+      await response.body?.cancel().catch(() => {});
       return res.status(response.status).send("Não foi possível carregar o vídeo do Google Drive.");
     }
 
@@ -219,6 +267,7 @@ app.get("/api/stream-drive", async (req, res) => {
       upstreamType.includes("image") ||
       upstreamType.includes("text/html")
     ) {
+      await response.body?.cancel().catch(() => {});
       return res.status(415).send("O arquivo fornecido não é um vídeo reproduzível ou requer permissão de acesso.");
     }
 
@@ -232,7 +281,8 @@ app.get("/api/stream-drive", async (req, res) => {
       }
       res.setHeader("Accept-Ranges", "bytes");
       res.setHeader("Content-Type", upstreamType && upstreamType !== "application/octet-stream" ? upstreamType : "video/mp4");
-      res.setHeader("Cache-Control", "no-store");
+      res.setHeader("Cache-Control", "private, max-age=300");
+      res.setHeader("X-Accel-Buffering", "no");
       return res.end();
     }
 
@@ -248,7 +298,9 @@ app.get("/api/stream-drive", async (req, res) => {
     });
 
     res.setHeader("Accept-Ranges", "bytes");
-    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Cache-Control", "private, max-age=300");
+    res.setHeader("Vary", "Range");
+    res.setHeader("X-Accel-Buffering", "no");
     if (!res.getHeader("content-type") || res.getHeader("content-type") === "application/octet-stream") {
       res.setHeader("Content-Type", "video/mp4");
     }
@@ -258,13 +310,7 @@ app.get("/api/stream-drive", async (req, res) => {
     }
 
     const reader = response.body.getReader();
-
-    res.once("close", () => {
-      if (!res.writableFinished) {
-        clientAborted = true;
-        reader.cancel().catch(() => {});
-      }
-    });
+    activeReader = reader;
 
     const waitForDrain = () =>
       new Promise<void>((resolve) => {
@@ -286,18 +332,34 @@ app.get("/api/stream-drive", async (req, res) => {
     while (!clientAborted && !res.destroyed && !res.writableEnded) {
       const { done, value } = await reader.read();
       if (done || clientAborted || res.destroyed || res.writableEnded) break;
-      if (!res.write(value)) {
-        await waitForDrain();
+      if (value && value.byteLength > 0) {
+        let canContinue = false;
+        try {
+          canContinue = res.write(value);
+        } catch {
+          clientAborted = true;
+          break;
+        }
+        if (!canContinue) {
+          await waitForDrain();
+        }
       }
     }
 
-    if (!res.writableEnded && !res.destroyed) {
+    activeReader = null;
+    if (!clientAborted && !res.writableEnded && !res.destroyed) {
+      res.end();
+    } else if (!res.writableEnded && !res.destroyed) {
       res.end();
     }
   } catch (error: any) {
     if (clientAborted || error?.name === "AbortError") {
       if (!res.writableEnded && !res.destroyed) {
-        res.end();
+        try {
+          res.end();
+        } catch {
+          // ignore
+        }
       }
       return;
     }
@@ -305,7 +367,11 @@ app.get("/api/stream-drive", async (req, res) => {
     if (!res.headersSent) {
       res.status(500).send("Erro interno ao transmitir vídeo.");
     } else if (!res.writableEnded && !res.destroyed) {
-      res.end();
+      try {
+        res.end();
+      } catch {
+        // ignore
+      }
     }
   }
 });
