@@ -8,7 +8,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 // Ensure public/uploads directory and temp directory exist
 const uploadsDir = path.join(process.cwd(), "public", "uploads");
@@ -617,7 +617,8 @@ app.post("/api/gemini/analyze", async (req, res) => {
 
 // Vite Setup for Development / Static Setup for Production
 const startServer = async () => {
-  if (process.env.NODE_ENV !== "production") {
+  const isCompiledServer = (process.argv[1] || "").endsWith("server.cjs");
+  if (process.env.NODE_ENV !== "production" && !isCompiledServer) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -625,8 +626,26 @@ const startServer = async () => {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    app.use(
+      express.static(distPath, {
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith(".html")) {
+            res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+            res.setHeader("Pragma", "no-cache");
+            res.setHeader("Expires", "0");
+          } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+            res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          }
+        },
+      })
+    );
     app.get("*", (req, res) => {
+      if (req.path.startsWith("/api/")) {
+        return res.status(404).json({ error: "API route not found" });
+      }
+      res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
       res.sendFile(path.join(distPath, "index.html"));
     });
   }
