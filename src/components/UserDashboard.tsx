@@ -238,12 +238,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
       </div>
 
       {/* Grid de Métricas Principais (Bento Style) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
         {/* Metric 1: Overall Progress */}
         <motion.div 
           whileHover={{ y: -3 }}
           transition={{ duration: 0.2 }}
-          className={`p-6 rounded-[20px] border flex flex-col justify-between transition-all ${
+          className={`p-6 rounded-[20px] border flex flex-col justify-between h-full transition-all ${
             isDark 
               ? 'bg-slate-900/90 border-slate-800 text-white shadow-lg' 
               : 'bg-white border-slate-200/90 text-slate-900 shadow-2xs hover:shadow-md'
@@ -641,12 +641,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                         : 'bg-slate-50/90 border-slate-200/90 text-slate-900 hover:bg-white hover:border-blue-300 hover:shadow-2xs'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div className="h-10 w-14 rounded-lg overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700 bg-slate-200 dark:bg-slate-800 relative">
                         <img src={course.thumbnail} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
                       </div>
-                      <div>
-                        <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase border ${
+                      <div className="min-w-0 flex-1">
+                        <span className={`inline-block max-w-full truncate px-2 py-0.5 rounded text-[9px] font-black uppercase border ${
                           course.system === '7Edu' 
                             ? isDark ? 'bg-indigo-950/80 text-indigo-300 border-indigo-800/60' : 'bg-indigo-100 text-indigo-900 border-indigo-200'
                             : isDark ? 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60' : 'bg-emerald-100 text-emerald-900 border-emerald-200'
@@ -661,7 +661,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
                     <button
                       onClick={() => onOpenMedia ? onOpenMedia(course, 'video') : onNavigateToTab('Todos')}
-                      className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-xs cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 whitespace-nowrap shadow-xs cursor-pointer"
                     >
                       <Play size={12} fill="currentColor" /> Play
                     </button>
@@ -699,15 +699,15 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                         : 'bg-slate-50/90 border-slate-200/90 text-slate-900'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div className="h-8 w-8 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800/60">
                         <Check size={16} className="stroke-[3]" />
                       </div>
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <h5 className="text-xs font-black text-slate-900 dark:text-white line-clamp-1">
                           {course.title}
                         </h5>
-                        <span className="text-[10px] text-slate-600 dark:text-slate-400 font-semibold">
+                        <span className="text-[10px] text-slate-600 dark:text-slate-400 font-semibold tabular-nums">
                           {course.system} • {course.duration}
                         </span>
                       </div>
@@ -715,7 +715,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
                     <button
                       onClick={() => onOpenMedia ? onOpenMedia(course, 'video') : onNavigateToTab('Todos')}
-                      className="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 font-bold text-[11px] cursor-pointer shrink-0 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 font-bold text-[11px] cursor-pointer shrink-0 whitespace-nowrap transition-colors"
                     >
                       Revisar
                     </button>

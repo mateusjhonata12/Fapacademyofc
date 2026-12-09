@@ -2186,7 +2186,7 @@ export default function App() {
                 </div>
 
                 {/* Grid de Cards */}
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 items-stretch">
                   <AnimatePresence mode="popLayout">
                     {filteredCourses.map((course) => (
                       <CourseCard 
@@ -2597,44 +2597,44 @@ const HomeView: React.FC<{
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 text-left max-w-4xl mx-auto"
+            className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 text-left max-w-5xl mx-auto items-stretch"
           >
-            <div className="p-4 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md">
-              <div className="flex items-center gap-3 mb-1">
-                <div className="p-2 rounded-lg bg-blue-500/20 text-blue-400">
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md flex flex-col justify-between h-full">
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="p-2 rounded-lg bg-blue-500/20 text-blue-400 shrink-0">
                   <BookOpen size={18} />
                 </div>
-                <span className="font-display text-xl font-bold text-white">{courses.length} {courses.length === 1 ? 'Aula' : 'Aulas'}</span>
+                <span className="font-display text-lg sm:text-xl font-bold text-white tabular-nums">{courses.length} {courses.length === 1 ? 'Aula' : 'Aulas'}</span>
               </div>
               <p className="text-xs text-slate-400 font-medium">Procedimentos cadastrados</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md">
-              <div className="flex items-center gap-3 mb-1">
-                <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-400">
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md flex flex-col justify-between h-full">
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-400 shrink-0">
                   <Zap size={18} />
                 </div>
-                <span className="font-display text-xl font-bold text-white">2 Sistemas</span>
+                <span className="font-display text-lg sm:text-xl font-bold text-white">2 Sistemas</span>
               </div>
               <p className="text-xs text-slate-400 font-medium">7Edu e TOTVS integrados</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md">
-              <div className="flex items-center gap-3 mb-1">
-                <div className="p-2 rounded-lg bg-amber-500/20 text-amber-400">
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md flex flex-col justify-between h-full">
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="p-2 rounded-lg bg-amber-500/20 text-amber-400 shrink-0">
                   <Award size={18} />
                 </div>
-                <span className="font-display text-xl font-bold text-white">3 Diplomas</span>
+                <span className="font-display text-lg sm:text-xl font-bold text-white">3 Diplomas</span>
               </div>
               <p className="text-xs text-slate-400 font-medium">Certificados emitíveis</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md">
-              <div className="flex items-center gap-3 mb-1">
-                <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 backdrop-blur-md flex flex-col justify-between h-full">
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400 shrink-0">
                   <FileText size={18} />
                 </div>
-                <span className="font-display text-xl font-bold text-white">100% On-line</span>
+                <span className="font-display text-lg sm:text-xl font-bold text-white">100% On-line</span>
               </div>
               <p className="text-xs text-slate-400 font-medium">PDFs e Vídeos em HD</p>
             </div>
@@ -2677,7 +2677,7 @@ const HomeView: React.FC<{
           variants={{
             visible: { transition: { staggerChildren: 0.12 } }
           }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch"
         >
           <FeatureCard 
             icon={<Zap className="text-amber-500" />}
@@ -2720,7 +2720,7 @@ const HomeView: React.FC<{
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 max-w-7xl mx-auto items-stretch">
             {SECTORS.map((sector) => {
               const isAllowed = isAdmin || (userAllowedSectors && userAllowedSectors.includes(sector));
               const sectorCourses = courses.filter(c => hasCourseVideo(c) && getCourseSectors(c).includes(sector));
@@ -2773,7 +2773,7 @@ const HomeView: React.FC<{
                     }
                     onNavigate(sector);
                   }}
-                  className={`group relative overflow-hidden rounded-2xl border p-6 text-left transition-all duration-300 flex flex-col justify-between shadow-lg ${
+                  className={`group relative overflow-hidden rounded-2xl border p-6 text-left transition-all duration-300 flex flex-col justify-between h-full shadow-lg ${
                     isAllowed 
                       ? 'hover:-translate-y-1.5 hover:shadow-2xl active:scale-95 cursor-pointer' 
                       : 'opacity-70 cursor-not-allowed'
@@ -2861,7 +2861,7 @@ const HomeView: React.FC<{
             </p>
           </motion.div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
             <SystemCard 
               title="SISTEMA 7EDU" 
               subtitle="Gestão Acadêmica e Financeira Educacional"
@@ -2899,7 +2899,7 @@ const FeatureCard: React.FC<{ icon: React.ReactNode, title: string, description:
     }}
     whileHover={{ y: -6 }}
     transition={{ type: "spring", stiffness: 260, damping: 20 }}
-    className={`p-8 rounded-3xl border transition-all duration-300 cursor-default flex flex-col justify-between ${
+    className={`p-7 sm:p-8 rounded-3xl border transition-all duration-300 cursor-default flex flex-col justify-between h-full ${
       theme === 'dark' 
         ? 'bg-[#131B2E] border-slate-800 text-white shadow-black/20 hover:border-slate-700 hover:shadow-2xl' 
         : 'bg-white border-slate-200/90 text-slate-900 hover:shadow-xl hover:border-blue-200'
@@ -2934,18 +2934,18 @@ const SystemCard: React.FC<{
 }> = ({ title, subtitle, badgeText, progressPercent, color, borderColor, icon, description, onClick }) => (
   <button 
     onClick={onClick}
-    className={`group relative overflow-hidden rounded-3xl border ${borderColor} p-8 text-left transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl active:scale-98 flex flex-col justify-between bg-gradient-to-br ${color} text-white shadow-xl`}
+    className={`group relative overflow-hidden rounded-3xl border ${borderColor} p-7 sm:p-8 text-left transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl active:scale-98 flex flex-col justify-between h-full bg-gradient-to-br ${color} text-white shadow-xl`}
   >
     <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
       {React.cloneElement(icon as React.ReactElement, { size: 160 })}
     </div>
 
-    <div className="relative z-10">
+    <div className="relative z-10 w-full">
       <div className="flex items-center justify-between mb-4 gap-2">
-        <div className="p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20">
+        <div className="p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 shrink-0">
           {icon}
         </div>
-        <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-white/20 backdrop-blur-md border border-white/25 text-white">
+        <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-white/20 backdrop-blur-md border border-white/25 text-white whitespace-nowrap shrink-0 tabular-nums">
           {badgeText}
         </span>
       </div>
@@ -2955,13 +2955,13 @@ const SystemCard: React.FC<{
       <p className="text-sm text-white/85 leading-relaxed mb-6 font-normal max-w-md">{description}</p>
     </div>
 
-    <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between">
-      <div className="flex items-center gap-2">
+    <div className="relative z-10 w-full pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-2 whitespace-nowrap tabular-nums">
         <span className="text-xs font-bold text-white/90">Seu Progresso:</span>
         <span className="text-xs font-black text-white">{progressPercent}%</span>
       </div>
 
-      <div className="inline-flex items-center gap-2 text-sm font-extrabold bg-white text-slate-900 px-4 py-2 rounded-xl group-hover:bg-blue-50 transition-colors shadow-md">
+      <div className="inline-flex items-center gap-2 text-sm font-extrabold bg-white text-slate-900 px-4 py-2 rounded-xl group-hover:bg-blue-50 transition-colors shadow-md whitespace-nowrap shrink-0">
         <span>Acessar Trilha</span>
         <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
       </div>
@@ -3003,7 +3003,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       whileHover={{ y: -4 }}
-      className={`group flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-xl ${
+      className={`group flex flex-col h-full overflow-hidden rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-xl ${
         isCompleted 
           ? (theme === 'dark' ? 'border-emerald-900 bg-emerald-950/20' : 'border-emerald-200 bg-emerald-50/10') 
           : (theme === 'dark' ? 'border-slate-800 bg-[#131B2E] text-white' : 'border-slate-200 bg-white text-slate-900')
@@ -3011,7 +3011,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
     >
       {/* Thumbnail */}
       <div 
-        className="relative aspect-video overflow-hidden cursor-pointer"
+        className="relative aspect-video overflow-hidden cursor-pointer shrink-0"
         onClick={() => onOpenMedia('video')}
       >
         <img 
@@ -3041,34 +3041,34 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
           </button>
         </div>
         
-        <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
-          <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm ${
+        <div className="absolute top-3 left-3 right-3 flex gap-1.5 flex-wrap">
+          <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm whitespace-nowrap ${
             course.system === '7Edu' ? 'bg-indigo-600' : 'bg-emerald-600'
           }`}>
             {course.system}
           </span>
           {course.videoUrl ? (
-            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-blue-600 flex items-center gap-1">
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-blue-600 flex items-center gap-1 whitespace-nowrap">
               <Play size={9} fill="currentColor" /> Vídeo Aula
             </span>
           ) : course.pdfUrl ? (
-            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-emerald-600 flex items-center gap-1">
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-emerald-600 flex items-center gap-1 whitespace-nowrap">
               <FileText size={9} /> Passo a Passo
             </span>
           ) : (
-            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-sm bg-amber-900/80 border border-amber-600/50 flex items-center gap-1">
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-sm bg-amber-900/80 border border-amber-600/50 flex items-center gap-1 whitespace-nowrap">
               <Clock size={9} /> Em Elaboração
             </span>
           )}
           {course.pdfUrl && course.videoUrl && (
-            <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 ${
+            <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 whitespace-nowrap ${
               theme === 'dark' ? 'bg-slate-800/90 text-slate-200' : 'bg-white/90 text-slate-900'
             }`}>
               <FileText size={10} /> PDF
             </span>
           )}
           {isCompleted && (
-            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-emerald-500">
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm bg-emerald-500 whitespace-nowrap">
               Concluído
             </span>
           )}
@@ -3077,8 +3077,8 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
 
       {/* Conteúdo */}
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="flex justify-between items-start gap-2 mb-2">
-          <h3 className={`text-base sm:text-lg font-bold leading-snug transition-colors ${
+        <div className="flex justify-between items-start gap-2.5 mb-2">
+          <h3 className={`text-base sm:text-lg font-bold leading-snug line-clamp-2 transition-colors ${
             isCompleted 
               ? (theme === 'dark' ? 'text-emerald-400' : 'text-emerald-900') 
               : (theme === 'dark' ? 'text-slate-100 group-hover:text-blue-400' : 'text-slate-900 group-hover:text-[#3B82F6]')
@@ -3099,64 +3099,63 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
           </button>
         </div>
         
-        <p className={`text-xs line-clamp-2 leading-relaxed mb-3 sm:mb-4 transition-colors ${
+        <p className={`text-xs line-clamp-2 leading-relaxed mb-4 transition-colors ${
           theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
         }`}>
           {course.description || "Esta aula aborda as diretrizes essenciais, instruções e melhores práticas recomendadas para o domínio operacional dos processos administrativos."}
         </p>
         
-        <div className={`mt-auto flex items-center gap-4 text-xs transition-colors ${
+        <div className={`mt-auto flex items-center flex-wrap gap-x-4 gap-y-1 text-xs tabular-nums transition-colors ${
           theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
         }`}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 whitespace-nowrap">
             <Clock size={14} />
             <span>{course.duration}</span>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 whitespace-nowrap">
             <BarChart size={14} />
             <span>{course.difficulty}</span>
           </div>
           {!course.videoUrl && (
-            <span className="ml-auto text-[10px] font-bold text-amber-500 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+            <span className="ml-auto text-[10px] font-bold text-amber-500 whitespace-nowrap">
               Em elaboração
             </span>
           )}
         </div>
 
         {/* Ações */}
-        <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row gap-2">
+        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row gap-2">
           {course.videoUrl ? (
             <button 
               onClick={() => onOpenMedia('video')}
-              className={`flex flex-[2] items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 ${
+              className={`flex flex-[1.35] items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 whitespace-nowrap ${
                 isCompleted 
                   ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
                   : 'bg-[#3B82F6] text-white hover:bg-[#2563EB]'
               } ${!course.pdfUrl ? 'w-full' : ''}`}
             >
               <Play size={16} fill="currentColor" />
-              {isCompleted ? 'Reassistir' : 'Iniciar Aula'}
+              <span>{isCompleted ? 'Reassistir' : 'Iniciar Aula'}</span>
             </button>
           ) : course.pdfUrl ? (
             <button 
               onClick={() => onOpenMedia('pdf')}
-              className="flex flex-[2] items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 w-full"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 w-full whitespace-nowrap"
             >
               <FileText size={16} />
-              Ver Passo a Passo (PDF)
+              <span>Ver Passo a Passo (PDF)</span>
             </button>
           ) : (
             <button 
               onClick={() => onOpenMedia('video')}
-              className={`flex flex-[2] items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 border w-full ${
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 border w-full whitespace-nowrap ${
                 theme === 'dark' 
                   ? 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white' 
                   : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
               }`}
             >
               <Clock size={15} className="text-amber-500" />
-              Ver Detalhes da Aula
+              <span>Ver Detalhes da Aula</span>
             </button>
           )}
           {course.pdfUrl && course.videoUrl && (
@@ -3165,14 +3164,14 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, isCompleted, onToggleCo
                 e.stopPropagation();
                 onOpenMedia('pdf');
               }}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all active:scale-95 shadow-sm text-center border ${
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all active:scale-95 shadow-sm text-center border whitespace-nowrap ${
                 theme === 'dark'
                   ? 'bg-emerald-950/30 text-emerald-400 border-emerald-900 hover:bg-emerald-900/40'
                   : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
               }`}
               title="Visualizar Passo a Passo Oficial (PDF)"
             >
-              <FileText size={15} className="text-emerald-500" />
+              <FileText size={15} className="text-emerald-500 shrink-0" />
               <span>Passo a Passo</span>
             </button>
           )}
@@ -3998,38 +3997,77 @@ const AdminView: React.FC<{
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="p-4 lg:p-8 max-w-6xl mx-auto"
+      className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full"
     >
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-200/80 dark:border-slate-800">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Painel Administrativo
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Gerencie usuários, treinamentos e acompanhe o engajamento em tempo real.
-          </p>
+      {/* Cabeçalho e Barra de Ferramentas Organizada */}
+      <div className="mb-8 pb-6 border-b border-slate-200/80 dark:border-slate-800 flex flex-col gap-5">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Painel Administrativo
+            </h1>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Gerencie usuários, treinamentos e acompanhe o engajamento em tempo real.
+            </p>
+          </div>
+
+          {/* Abas Administrativas */}
+          <div className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl w-fit shrink-0 transition-colors duration-300 ${
+            theme === 'dark' ? 'bg-slate-900 border border-slate-800' : 'bg-slate-100 border border-slate-200/70'
+          }`}>
+            <button 
+              onClick={() => setAdminTab('users')}
+              className={`px-4 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all ${
+                adminTab === 'users' 
+                  ? (theme === 'dark' ? 'bg-slate-800 text-[#3B82F6] shadow-sm' : 'bg-white text-[#3B82F6] shadow-sm') 
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+              }`}
+            >
+              Usuários
+            </button>
+            <button 
+              onClick={() => setAdminTab('courses')}
+              className={`px-4 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all ${
+                adminTab === 'courses' 
+                  ? (theme === 'dark' ? 'bg-slate-800 text-[#3B82F6] shadow-sm' : 'bg-white text-[#3B82F6] shadow-sm') 
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+              }`}
+            >
+              Aulas e Conteúdo
+            </button>
+            <button 
+              onClick={() => setAdminTab('engagement')}
+              className={`px-4 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all ${
+                adminTab === 'engagement' 
+                  ? (theme === 'dark' ? 'bg-slate-800 text-[#3B82F6] shadow-sm' : 'bg-white text-[#3B82F6] shadow-sm') 
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+              }`}
+            >
+              Engajamento dos Usuários
+            </button>
+          </div>
         </div>
 
-        {/* Barra Organizada de Botões e Ferramentas */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        {/* Barra Única de Ferramentas e Ações Contextuais */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-4 border-t border-slate-200/60 dark:border-slate-800/70">
           {/* Grupo de Ferramentas de Manutenção e Sistema */}
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex flex-wrap items-center gap-2">
             <button 
               onClick={onSyncData}
-              className="flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 px-3.5 py-2.5 rounded-xl font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors border border-emerald-200 dark:border-emerald-800/60 shadow-sm text-xs"
+              className="inline-flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 px-3.5 py-2 min-h-[40px] rounded-xl font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors border border-emerald-200 dark:border-emerald-800/60 shadow-2xs text-xs whitespace-nowrap shrink-0"
               title="Sincronizar base de aulas padrão"
             >
-              <ShieldCheck size={16} />
+              <ShieldCheck size={15} className="shrink-0" />
               <span>Sincronizar</span>
             </button>
 
             {onResetEngagementStats && (
               <button 
                 onClick={onResetEngagementStats}
-                className="flex items-center justify-center gap-1.5 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200 px-3.5 py-2.5 rounded-xl font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors border border-amber-300 dark:border-amber-700/60 shadow-sm text-xs"
+                className="inline-flex items-center justify-center gap-1.5 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200 px-3.5 py-2 min-h-[40px] rounded-xl font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors border border-amber-300 dark:border-amber-700/60 shadow-2xs text-xs whitespace-nowrap shrink-0"
                 title="Zerar todas as estatísticas para iniciar a contagem a partir de agora"
               >
-                <BarChart2 size={16} />
+                <BarChart2 size={15} className="shrink-0" />
                 <span>Zerar Estatísticas</span>
               </button>
             )}
@@ -4037,32 +4075,32 @@ const AdminView: React.FC<{
             {onResetProgress && (
               <button 
                 onClick={onResetProgress}
-                className="flex items-center justify-center gap-1.5 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 px-3.5 py-2.5 rounded-xl font-bold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors border border-rose-200 dark:border-rose-800/60 shadow-sm text-xs"
+                className="inline-flex items-center justify-center gap-1.5 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 px-3.5 py-2 min-h-[40px] rounded-xl font-bold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors border border-rose-200 dark:border-rose-800/60 shadow-2xs text-xs whitespace-nowrap shrink-0"
                 title="Redefinir permanentemente o progresso de aulas e certificados do seu usuário"
               >
-                <RotateCcw size={16} />
+                <RotateCcw size={15} className="shrink-0" />
                 <span>Resetar Empenho</span>
               </button>
             )}
           </div>
 
-          <div className="hidden sm:block w-px h-8 bg-slate-200 dark:bg-slate-800 my-auto" />
-
           {/* Grupo de Ações Primárias do Contexto */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
             {adminTab === 'users' ? (
               <>
                 <button 
                   onClick={() => { setIsAdding(true); setIsBulk(true); }}
-                  className="flex items-center justify-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-4 py-2.5 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs sm:text-sm shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-4 py-2 min-h-[40px] rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs sm:text-sm shadow-2xs whitespace-nowrap shrink-0"
                 >
-                  <Plus size={18} /> Importar Vários
+                  <Plus size={16} className="shrink-0" />
+                  <span>Importar Vários</span>
                 </button>
                 <button 
                   onClick={() => { setIsAdding(true); setIsBulk(false); setEditingUser(null); }}
-                  className="flex items-center justify-center gap-2 bg-[#3B82F6] hover:bg-[#2563EB] text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-blue-500/20 text-xs sm:text-sm"
+                  className="inline-flex items-center justify-center gap-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white px-4 py-2 min-h-[40px] rounded-xl font-bold transition-all shadow-sm shadow-blue-500/20 text-xs sm:text-sm whitespace-nowrap shrink-0"
                 >
-                  <Plus size={18} /> Novo Usuário
+                  <Plus size={16} className="shrink-0" />
+                  <span>Novo Usuário</span>
                 </button>
               </>
             ) : adminTab === 'courses' ? (
@@ -4076,97 +4114,55 @@ const AdminView: React.FC<{
                 />
                 <button 
                   onClick={handleExportCoursesJSON}
-                  className="flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3.5 py-2 min-h-[40px] rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-2xs whitespace-nowrap shrink-0"
                   title="Exportar todas as aulas e vídeos cadastrados em arquivo JSON de backup"
                 >
-                  <Download size={15} /> Exportar Base
+                  <Download size={15} className="shrink-0" />
+                  <span>Exportar Base</span>
                 </button>
                 <button 
                   onClick={() => backupFileInputRef.current?.click()}
-                  className="flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3.5 py-2 min-h-[40px] rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-2xs whitespace-nowrap shrink-0"
                   title="Restaurar base de aulas e vídeos a partir de arquivo JSON de backup"
                 >
-                  <Upload size={15} /> Restaurar Base
+                  <Upload size={15} className="shrink-0" />
+                  <span>Restaurar Base</span>
                 </button>
                 <button 
                   onClick={() => { setIsAdding(true); setIsCourseBulk(true); setEditingCourse(null); }}
-                  className="flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3.5 py-2 min-h-[40px] rounded-xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 text-xs shadow-2xs whitespace-nowrap shrink-0"
                   title="Importar lista de aulas via texto ou arquivo CSV/TXT"
                 >
-                  <FileUp size={15} /> Em Lote
+                  <FileUp size={15} className="shrink-0" />
+                  <span>Em Lote</span>
                 </button>
                 <button 
                   onClick={() => { setIsAdding(true); setIsCourseBulk(false); setEditingCourse(null); setNewCourse({ title: '', system: '7Edu', duration: '', difficulty: 'Iniciante', thumbnail: '', videoUrl: '', pdfUrl: '' }); }}
-                  className="flex items-center justify-center gap-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white px-3.5 py-2 rounded-xl font-bold transition-all shadow-md shadow-blue-500/20 text-xs sm:text-sm"
+                  className="inline-flex items-center justify-center gap-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white px-4 py-2 min-h-[40px] rounded-xl font-bold transition-all shadow-sm shadow-blue-500/20 text-xs sm:text-sm whitespace-nowrap shrink-0"
                 >
-                  <Plus size={16} /> Nova Aula
+                  <Plus size={16} className="shrink-0" />
+                  <span>Nova Aula</span>
                 </button>
               </>
-            ) : (
-              onResetEngagementStats && (
-                <button 
-                  onClick={onResetEngagementStats}
-                  className="flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-500 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-amber-600/20 text-xs sm:text-sm"
-                  title="Zerar todas as estatísticas para iniciar a contagem a partir de agora"
-                >
-                  <RotateCcw size={17} /> Zerar Estatísticas
-                </button>
-              )
-            )}
+            ) : null}
           </div>
         </div>
       </div>
 
-      {/* Admin Tabs */}
-      <div className={`flex flex-wrap gap-2 mb-8 p-1 rounded-2xl w-fit transition-colors duration-300 ${
-        theme === 'dark' ? 'bg-slate-900 border border-slate-800' : 'bg-slate-100'
-      }`}>
-        <button 
-          onClick={() => setAdminTab('users')}
-          className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all ${
-            adminTab === 'users' 
-              ? (theme === 'dark' ? 'bg-slate-800 text-[#3B82F6] shadow-sm' : 'bg-white text-[#3B82F6] shadow-sm') 
-              : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
-          }`}
-        >
-          Usuários
-        </button>
-        <button 
-          onClick={() => setAdminTab('courses')}
-          className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all ${
-            adminTab === 'courses' 
-              ? (theme === 'dark' ? 'bg-slate-800 text-[#3B82F6] shadow-sm' : 'bg-white text-[#3B82F6] shadow-sm') 
-              : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
-          }`}
-        >
-          Aulas e Conteúdo
-        </button>
-        <button 
-          onClick={() => setAdminTab('engagement')}
-          className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all ${
-            adminTab === 'engagement' 
-              ? (theme === 'dark' ? 'bg-slate-800 text-[#3B82F6] shadow-sm' : 'bg-white text-[#3B82F6] shadow-sm') 
-              : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
-          }`}
-        >
-          Engajamento dos Usuários
-        </button>
-      </div>
-
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8 items-stretch">
         {[
           { label: 'Total de Usuários', value: users.length, icon: <Users className="text-blue-600 dark:text-blue-400" size={22} />, bg: 'bg-blue-50 dark:bg-blue-950/40' },
           { label: 'Aulas Ativas', value: courses.filter(isCourseAvailableInPortal).length, icon: <GraduationCap className="text-indigo-600 dark:text-indigo-400" size={22} />, bg: 'bg-indigo-50 dark:bg-indigo-950/40' },
-          { label: 'Sistemas', value: '2', icon: <LayoutDashboard className="text-emerald-600 dark:text-emerald-400" size={22} />, bg: 'bg-emerald-50 dark:bg-emerald-950/40' },
+          { label: 'Sistemas Integrados', value: '2', icon: <LayoutDashboard className="text-emerald-600 dark:text-emerald-400" size={22} />, bg: 'bg-emerald-50 dark:bg-emerald-950/40' },
         ].map((stat, i) => (
-          <div key={i} className={`p-6 rounded-2xl border transition-colors flex items-center gap-4 ${
-            theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-100 shadow-sm'
+          <div key={i} className={`p-5 sm:p-6 rounded-2xl border transition-colors flex items-center gap-4 h-full ${
+            theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'
           }`}>
-            <div className={`p-3 rounded-xl ${stat.bg}`}>{stat.icon}</div>
-            <div>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">{stat.label}</p>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white">{stat.value}</p>
+            <div className={`p-3 rounded-xl shrink-0 ${stat.bg}`}>{stat.icon}</div>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">{stat.label}</p>
+              <p className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">{stat.value}</p>
             </div>
           </div>
         ))}
@@ -4286,7 +4282,7 @@ const AdminView: React.FC<{
 
         return (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
               <div>
                 <h2 className={`text-xl font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
                   Aulas Disponíveis por Sistema
@@ -4295,17 +4291,17 @@ const AdminView: React.FC<{
                   Aulas divididas em 2 colunas por sistema e ordenadas em ordem alfabética (A-Z).
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              <div className="flex flex-wrap items-center gap-2 shrink-0 tabular-nums">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 whitespace-nowrap">
                   7Edu: {eduCourses.length}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                   TOTVS: {totvsCourses.length}
                 </span>
                 {SECTORS.map(sec => {
                   const cnt = courses.filter(c => getCourseSectors(c).includes(sec)).length;
                   return (
-                    <span key={sec} className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    <span key={sec} className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
                       {sec}: {cnt}
                     </span>
                   );
@@ -4313,9 +4309,9 @@ const AdminView: React.FC<{
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
               {/* Coluna 1: Sistema 7Edu */}
-              <div className={`rounded-2xl border overflow-hidden transition-colors ${
+              <div className={`rounded-2xl border overflow-hidden transition-colors flex flex-col h-full ${
                 theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'
               }`}>
                 <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-indigo-50/50 dark:bg-indigo-950/20">
@@ -4406,7 +4402,7 @@ const AdminView: React.FC<{
               </div>
 
               {/* Coluna 2: Sistema TOTVS */}
-              <div className={`rounded-2xl border overflow-hidden transition-colors ${
+              <div className={`rounded-2xl border overflow-hidden transition-colors flex flex-col h-full ${
                 theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'
               }`}>
                 <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-emerald-50/50 dark:bg-emerald-950/20">
@@ -4527,34 +4523,34 @@ const AdminView: React.FC<{
           </div>
 
           {/* Analytics Overview Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className={`p-6 rounded-2xl border transition-colors ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+            <div className={`p-5 sm:p-6 rounded-2xl border transition-colors flex flex-col justify-between h-full ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'}`}>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Conclusões</p>
-              <h2 className={`text-4xl font-extrabold mt-2 ${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`}>
+              <h2 className={`text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums ${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`}>
                 {getEngagementData().systemViewsData.reduce((acc, curr) => acc + curr.value, 0)}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Acumulado em todas as vídeo-aulas</p>
             </div>
 
-            <div className={`p-6 rounded-2xl border transition-colors ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
+            <div className={`p-5 sm:p-6 rounded-2xl border transition-colors flex flex-col justify-between h-full ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'}`}>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Média de Conclusão</p>
-              <h2 className={`text-4xl font-extrabold mt-2 ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-500'}`}>
+              <h2 className={`text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-500'}`}>
                 {getEngagementData().averageCompletion}%
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Porcentagem de conclusão média dos alunos</p>
             </div>
 
-            <div className={`p-6 rounded-2xl border transition-colors ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
+            <div className={`p-5 sm:p-6 rounded-2xl border transition-colors flex flex-col justify-between h-full ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'}`}>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">7Edu Assistidas</p>
-              <h2 className={`text-4xl font-extrabold mt-2 ${theme === 'dark' ? 'text-indigo-400' : 'text-indigo-500'}`}>
+              <h2 className={`text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums ${theme === 'dark' ? 'text-indigo-400' : 'text-indigo-500'}`}>
                 {getEngagementData().systemViewsData.find(d => d.name === '7Edu')?.value || 0}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Aulas concluídas no sistema 7Edu</p>
             </div>
 
-            <div className={`p-6 rounded-2xl border transition-colors ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
+            <div className={`p-5 sm:p-6 rounded-2xl border transition-colors flex flex-col justify-between h-full ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'}`}>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">TOTVS Assistidas</p>
-              <h2 className={`text-4xl font-extrabold mt-2 ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-500'}`}>
+              <h2 className={`text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-500'}`}>
                 {getEngagementData().systemViewsData.find(d => d.name === 'TOTVS')?.value || 0}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Aulas concluídas no sistema TOTVS</p>
@@ -4562,7 +4558,7 @@ const AdminView: React.FC<{
           </div>
 
           {/* Bento-grid Charts container */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
             {/* Chart 1: Bar Chart "Aulas mais assistidas" */}
             <div className={`lg:col-span-2 p-6 rounded-2xl border transition-colors ${theme === 'dark' ? 'bg-[#131B2E] border-slate-800 pt-8' : 'bg-white border-slate-100 shadow-sm'}`}>
               <div className="mb-4">
